@@ -378,6 +378,28 @@
     if (journalNext) journalNext.addEventListener("click", () => journalTrack.scrollBy({left:journalTrack.clientWidth * .82,behavior:"smooth"}));
     window.addEventListener("resize", updateJournalControls);
     renderJournal();
+    // The homepage carousel is intentionally curated; the total comes from the full journal archive.
+    const syncJournalArchiveCount = async () => {
+      const count = document.getElementById("journalCount");
+      if (!count) return;
+      try {
+        const response = await fetch("journal/", {cache:"no-store"});
+        if (!response.ok) throw new Error("Journal archive request failed");
+        const markup = await response.text();
+        const archive = new DOMParser().parseFromString(markup, "text/html");
+        const total = archive.querySelectorAll(".archive-grid > .archive-card").length;
+        if (!total) throw new Error("No archive articles found");
+        count.dataset.countTarget = String(total);
+        if (count.dataset.countAnimated === "true") {
+          count.textContent = String(total).padStart(2,"0") + " МАТЕРИАЛОВ";
+        } else {
+          count.textContent = "… МАТЕРИАЛОВ";
+        }
+      } catch (error) {
+        // Keep the curated carousel count as a graceful fallback if the archive is unavailable.
+      }
+    };
+    syncJournalArchiveCount();
   }
 
 
