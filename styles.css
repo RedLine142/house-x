@@ -2882,3 +2882,55 @@ main.bento-home{max-width:none;padding:18px clamp(16px,2.4vw,36px) 44px}
   }
   .sidebar.open .brand-word{max-width:180px;opacity:1}
 }
+
+
+/* KLYUCH-HOUSE / cinematic entrance and scroll choreography */
+@keyframes kh-arrive-from-right{
+  0%{opacity:0;transform:translate3d(58px,0,0);filter:blur(8px)}
+  68%{opacity:1;filter:blur(0)}
+  100%{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}
+}
+@keyframes kh-logo-arrive{
+  0%{opacity:0;transform:translate3d(-18px,18px,0) scale(.975);filter:blur(10px)}
+  100%{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}
+}
+@keyframes kh-copy-arrive{
+  0%{opacity:0;transform:translate3d(-14px,12px,0);filter:blur(7px)}
+  100%{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}
+}
+@keyframes kh-dust-dissipate{
+  0%{opacity:.82;transform:translate3d(0,0,0) scale(1);clip-path:inset(0 0 0 0)}
+  55%{opacity:.5}
+  100%{opacity:0;transform:translate3d(-34px,-5px,0) scale(1.025);clip-path:inset(0 100% 0 0)}
+}
+@media(prefers-reduced-motion:no-preference){
+  .brand-hero .brand-lockup-final{animation:kh-logo-arrive 1.05s cubic-bezier(.18,.72,.2,1) .18s both}
+  .brand-hero .brand-hero-lead{opacity:0;animation:kh-copy-arrive .78s cubic-bezier(.18,.72,.2,1) .82s both}
+  .brand-hero .hero-actions{opacity:0;animation:kh-copy-arrive .78s cubic-bezier(.18,.72,.2,1) 1.02s both}
+  .brand-hero .live-label{opacity:0;animation:kh-copy-arrive .78s cubic-bezier(.18,.72,.2,1) 1.18s both}
+  .brand-hero .hero-direction{opacity:0;animation:kh-arrive-from-right .82s cubic-bezier(.18,.72,.2,1) both}
+  .brand-hero .hero-direction:nth-child(5){animation-delay:1.16s}
+  .brand-hero .hero-direction:nth-child(4){animation-delay:1.29s}
+  .brand-hero .hero-direction:nth-child(3){animation-delay:1.42s}
+  .brand-hero .hero-direction:nth-child(2){animation-delay:1.55s}
+  .brand-hero .hero-direction:nth-child(1){animation-delay:1.68s}
+
+  .scroll-heading-reveal{opacity:0;transform:translate3d(24px,8px,0);filter:blur(6px);transition:opacity .72s ease,transform .82s cubic-bezier(.18,.72,.2,1),filter .82s ease}
+  .scroll-heading-reveal.scroll-revealed{opacity:1;transform:none;filter:none}
+  .scroll-item-reveal{position:relative;opacity:0;transform:translate3d(48px,8px,0);filter:blur(7px);transition:opacity .78s ease,transform .9s cubic-bezier(.18,.72,.2,1),filter .9s ease;transition-delay:var(--reveal-delay,180ms);will-change:opacity,transform,filter}
+  .scroll-item-reveal.scroll-revealed{opacity:1;transform:translate3d(0,0,0);filter:none}
+  .reveal-dust{position:absolute;z-index:8;inset:0;display:block;pointer-events:none;border-radius:inherit;opacity:.8;background-image:radial-gradient(circle,rgba(226,255,164,.72) 0 1px,transparent 1.8px),radial-gradient(circle,rgba(255,255,255,.48) 0 .8px,transparent 1.7px),linear-gradient(100deg,rgba(198,255,61,.16),rgba(198,255,61,0) 68%);background-size:13px 13px,19px 19px,100% 100%;background-position:0 0,7px 5px,0 0;mix-blend-mode:screen;animation:kh-dust-dissipate 1.05s cubic-bezier(.2,.7,.25,1) forwards}
+}
+@media(max-width:760px) and (prefers-reduced-motion:no-preference){
+  .brand-hero .hero-direction:nth-child(5){animation-delay:1.05s}
+  .brand-hero .hero-direction:nth-child(4){animation-delay:1.17s}
+  .brand-hero .hero-direction:nth-child(3){animation-delay:1.29s}
+  .brand-hero .hero-direction:nth-child(2){animation-delay:1.41s}
+  .brand-hero .hero-direction:nth-child(1){animation-delay:1.53s}
+  .scroll-item-reveal{transform:translate3d(28px,8px,0);filter:blur(5px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .brand-hero .brand-lockup-final,.brand-hero .brand-hero-lead,.brand-hero .hero-actions,.brand-hero .live-label,.brand-hero .hero-direction{opacity:1!important;animation:none!important;filter:none!important;transform:none!important}
+  .scroll-heading-reveal,.scroll-item-reveal{opacity:1!important;filter:none!important;transform:none!important;transition:none!important;will-change:auto}
+  .reveal-dust{display:none!important}
+}
