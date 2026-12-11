@@ -1909,10 +1909,12 @@ main.bento-home{max-width:none;padding:18px clamp(16px,2.4vw,36px) 44px}
 
 /* Final direction-label treatment and first-panel hover state. */
 .hero-direction-meta{
- background:rgba(198,255,61,.16);
- border:1px solid rgba(198,255,61,.62);
- color:#f5ffe0;
- box-shadow:0 0 0 1px rgba(198,255,61,.08),0 0 18px rgba(198,255,61,.16),0 5px 16px rgba(0,0,0,.28);
+ color:#101509;
+ font-weight:950;
+ text-shadow:none;
+ background:rgba(198,255,61,.84);
+ border:1px solid rgba(5,10,5,.94);
+ box-shadow:0 0 0 1px rgba(0,0,0,.24),0 4px 14px rgba(0,0,0,.34);
 }
 .hero-direction:first-child:hover .hero-direction-content,
 .hero-direction:first-child:focus-visible .hero-direction-content,
