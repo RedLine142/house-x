@@ -2838,3 +2838,17 @@ main.bento-home{max-width:none;padding:18px clamp(16px,2.4vw,36px) 44px}
     padding-left:12px;
   }
 }
+
+
+/* Sidebar brand: static house companion, without key or face animation. */
+.brand-symbol{
+  width:44px;height:44px;flex:0 0 44px;
+  display:grid;place-items:center;
+  padding:0;border:0;background:transparent;
+  color:inherit;font-size:0;letter-spacing:normal;
+}
+.brand-symbol img{
+  display:block;width:100%;height:100%;
+  object-fit:contain;animation:none!important;
+  transform:none!important;filter:none;
+}
