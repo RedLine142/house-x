@@ -1799,3 +1799,11 @@ main.bento-home{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:
 /* Remove remnants of the previous HOUSE-X visual identity. */
 .brand-hero-copy:before{content:none!important;display:none!important}
 .about-strip:after{content:none!important;display:none!important}
+
+
+/* Homepage hero: supplied ornate silver skeleton key artwork. */
+.hero-key-visual{width:min(100%,440px);height:300px;display:grid;place-items:center;transform-style:preserve-3d;animation:key-house-turn 24s linear infinite;will-change:transform}
+.hero-key-image{display:block;width:100%;height:100%;object-fit:contain;object-position:center;filter:drop-shadow(0 18px 24px rgba(0,0,0,.48));}
+@media(max-width:1100px){.hero-key-visual{height:260px}}
+@media(max-width:760px){.hero-key-visual{width:min(92%,380px);height:210px}}
+@media(prefers-reduced-motion:reduce){.hero-key-visual{animation:none;transform:none}}
