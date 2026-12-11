@@ -502,7 +502,7 @@
 
   // Give editorial cards the same entrance treatment as the rest of the page.
   if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const cards = document.querySelectorAll(".journal-card:not(.motion-ready)");
+    const cards = document.querySelectorAll(".journal-card:not(.motion-ready):not(.scroll-item-reveal)");
     const observer = new IntersectionObserver(entries => entries.forEach(entry => {
       if (entry.isIntersecting) { entry.target.classList.add("is-visible"); observer.unobserve(entry.target); }
     }), {threshold:0.06});
