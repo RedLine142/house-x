@@ -411,6 +411,10 @@
     );
     headingTargets.forEach(el => el.classList.add("scroll-heading-reveal"));
 
+    // Whole visual panels arrive first; their headings and inner cards follow.
+    const blockTargets = document.querySelectorAll(".quick-panel,.manifesto-band,.service-row,.process-section,.journal-section,.about-strip,.contact-panel");
+    blockTargets.forEach(el => el.classList.add("scroll-block-reveal"));
+
     const groupSelectors = [
       ".manifesto-band .manifesto-aside",
       ".quick-search > label,.quick-search > button",
@@ -451,6 +455,7 @@
       revealObserver.unobserve(el);
     }), {threshold:0.12, rootMargin:"0px 0px -5% 0px"});
 
+    blockTargets.forEach(el => revealObserver.observe(el));
     headingTargets.forEach(el => revealObserver.observe(el));
     grouped.forEach(items => items.forEach(el => revealObserver.observe(el)));
     
