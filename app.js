@@ -472,7 +472,7 @@
   }
 
 
-  // The three-window house becomes a quiet little companion.
+  // The two upper green windows are the companion's actual animated eyes.
   const keyArtwork = document.querySelector(".brand-lockup-final .hero-key-watermark");
   const keyFace = document.querySelector(".brand-lockup-final .hero-key-face");
   if (keyArtwork && keyFace) {
@@ -488,11 +488,22 @@
     else keyArtwork.addEventListener("load", placeKeyFace, {once:true});
     window.addEventListener("resize", placeKeyFace, {passive:true});
 
-    const keyPupils = keyFace.querySelectorAll(".hero-key-pupil");
+    const eyes = Array.from(keyFace.querySelectorAll(".hero-key-eye"));
     const desktopPointer = window.matchMedia("(hover: hover) and (pointer: fine)");
-    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (desktopPointer.matches && !motionPreference.matches) {
-      let pointerFrame = 0, pointerX = window.innerWidth / 2, pointerY = window.innerHeight / 2;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let glanceTimer = 0, blinkTimer = 0, pointerFrame = 0;
+    let pointerX = window.innerWidth * .5, pointerY = window.innerHeight * .5;
+    let glanceX = 0, glanceY = 0;
+
+    const setGaze = (x, y) => {
+      eyes.forEach(eye => {
+        eye.style.setProperty("--eye-x", x.toFixed(2) + "px");
+        eye.style.setProperty("--eye-y", y.toFixed(2) + "px");
+      });
+    };
+    const clamp = (value, limit) => Math.max(-limit, Math.min(limit, value));
+
+    if (desktopPointer.matches && !reducedMotion.matches) {
       window.addEventListener("pointermove", event => {
         pointerX = event.clientX;
         pointerY = event.clientY;
@@ -500,34 +511,51 @@
         pointerFrame = window.requestAnimationFrame(() => {
           pointerFrame = 0;
           const rect = keyFace.getBoundingClientRect();
-          const eyeCenterX = rect.left + rect.width * .3283;
-          const eyeCenterY = rect.top + rect.height * .5163;
-          const dx = Math.max(-4.2, Math.min(4.2, (pointerX - eyeCenterX) / Math.max(1, rect.width) * 13));
-          const dy = Math.max(-3.2, Math.min(3.2, (pointerY - eyeCenterY) / Math.max(1, rect.height) * 10));
-          keyPupils.forEach(pupil => { pupil.style.transform = "translate(calc(-50% + " + dx.toFixed(2) + "px), calc(-50% + " + dy.toFixed(2) + "px))"; });
+          const centerX = rect.left + rect.width * .3283;
+          const centerY = rect.top + rect.height * .5163;
+          glanceX = clamp((pointerX - centerX) / Math.max(1, rect.width) * 18, 5);
+          glanceY = clamp((pointerY - centerY) / Math.max(1, rect.height) * 14, 4);
+          setGaze(glanceX, glanceY);
         });
       }, {passive:true});
+    } else if (!reducedMotion.matches) {
+      const idleGlances = [[0,0],[-2,0],[2,0],[0,-1],[0,1],[0,0]];
+      const makeIdleGlance = () => {
+        const next = idleGlances[Math.floor(Math.random() * idleGlances.length)];
+        setGaze(next[0], next[1]);
+        glanceTimer = window.setTimeout(makeIdleGlance, 1800 + Math.random() * 2600);
+      };
+      makeIdleGlance();
     }
 
-    if (!motionPreference.matches) {
-      let blinkTimer = 0;
+    if (!reducedMotion.matches) {
       const scheduleBlink = () => {
         blinkTimer = window.setTimeout(() => {
           if (!document.hidden) {
             keyFace.classList.add("is-blinking");
-            window.setTimeout(() => keyFace.classList.remove("is-blinking"), 240);
+            window.setTimeout(() => keyFace.classList.remove("is-blinking"), 260);
+            if (Math.random() < .18) {
+              window.setTimeout(() => {
+                if (!document.hidden) {
+                  keyFace.classList.add("is-blinking");
+                  window.setTimeout(() => keyFace.classList.remove("is-blinking"), 240);
+                }
+              }, 330);
+            }
           }
           scheduleBlink();
-        }, 2400 + Math.random() * 3000);
+        }, 2200 + Math.random() * 3200);
       };
       scheduleBlink();
       document.addEventListener("visibilitychange", () => {
         if (document.hidden) {
           window.clearTimeout(blinkTimer);
+          window.clearTimeout(glanceTimer);
           keyFace.classList.remove("is-blinking");
-        } else scheduleBlink();
+        } else {
+          scheduleBlink();
+        }
       });
     }
   }
-
 })();
