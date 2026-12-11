@@ -1,18 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" fill="none">
 <defs>
- <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0f4f5"/><stop offset=".22" stop-color="#aebbc1"/><stop offset=".5" stop-color="#56636b"/><stop offset=".72" stop-color="#c5d0d4"/><stop offset="1" stop-color="#3c484f"/></linearGradient>
- <linearGradient id="lime" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e0ff69"/><stop offset="1" stop-color="#a5e600"/></linearGradient>
- <filter id="shadow" x="-30%" y="-40%" width="170%" height="190%"><feGaussianBlur in="SourceAlpha" stdDeviation="12" result="blur"/><feOffset dy="16" result="off"/><feColorMatrix in="off" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .58 0" result="shadow"/><feMerge><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <linearGradient id="chrome" x1="120" y1="20" x2="1050" y2="430" gradientUnits="userSpaceOnUse"><stop stop-color="#f8fcff"/><stop offset=".13" stop-color="#8f9ba5"/><stop offset=".27" stop-color="#e6edf1"/><stop offset=".48" stop-color="#53616c"/><stop offset=".68" stop-color="#c5d0d6"/><stop offset=".84" stop-color="#65727b"/><stop offset="1" stop-color="#eef4f7"/></linearGradient>
+ <linearGradient id="edge" x1="100" y1="40" x2="900" y2="420" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"/><stop offset=".3" stop-color="#6f7d87"/><stop offset=".58" stop-color="#dfe8ec"/><stop offset="1" stop-color="#27343c"/></linearGradient>
+ <linearGradient id="lime" x1="200" y1="120" x2="500" y2="350" gradientUnits="userSpaceOnUse"><stop stop-color="#e8ff80"/><stop offset=".5" stop-color="#c6ff32"/><stop offset="1" stop-color="#79b900"/></linearGradient>
+ <radialGradient id="inner" cx="0" cy="0" r="1" gradientTransform="matrix(190 0 0 180 260 195)" gradientUnits="userSpaceOnUse"><stop stop-color="#35434c"/><stop offset=".68" stop-color="#10181e"/><stop offset="1" stop-color="#070d12"/></radialGradient>
+ <filter id="shadow" x="-20%" y="-30%" width="150%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="13" result="blur"/><feOffset dy="16"/><feComponentTransfer><feFuncA type="linear" slope=".55"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <pattern id="brushed" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 1H8M0 4H8M0 7H8" stroke="#fff" stroke-opacity=".09" stroke-width=".6"/></pattern>
 </defs>
-<g filter="url(#shadow)" stroke-linejoin="round">
- <circle cx="218" cy="218" r="174" fill="#11191f" stroke="url(#steel)" stroke-width="22"/>
- <circle cx="218" cy="218" r="147" fill="none" stroke="#dce5e8" stroke-opacity=".28" stroke-width="4"/>
- <path d="M117 210 218 124 319 210" fill="none" stroke="url(#lime)" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
- <path d="M145 201v126h146V201" fill="#151e24" stroke="url(#steel)" stroke-width="16"/>
- <path d="M185 230h28v31h-28zM229 230h28v31h-28zM198 279h45v48h-45z" fill="#c6ff3d"/>
- <path d="M390 178H1118Q1140 178 1140 200V239Q1140 261 1118 261H1045V315H987V261H913V296H856V261H390Q365 261 365 236V203Q365 178 390 178Z" fill="url(#steel)" stroke="#dfe8eb" stroke-opacity=".5" stroke-width="5"/>
- <path d="M407 192H1100" stroke="#fff" stroke-opacity=".45" stroke-width="7" stroke-linecap="round"/>
- <path d="M390 249H1100" stroke="#202a30" stroke-opacity=".7" stroke-width="8"/>
- <path d="M369 220H1085" stroke="url(#lime)" stroke-opacity=".48" stroke-width="5"/>
+<g filter="url(#shadow)">
+ <!-- circular key bow -->
+ <circle cx="250" cy="220" r="184" fill="#060c11" stroke="#202a31" stroke-width="20"/>
+ <circle cx="250" cy="210" r="174" fill="url(#chrome)" stroke="url(#edge)" stroke-width="7"/>
+ <circle cx="250" cy="210" r="153" fill="url(#inner)" stroke="#f4fbff" stroke-opacity=".42" stroke-width="3"/>
+ <circle cx="250" cy="210" r="144" fill="url(#brushed)" opacity=".6"/>
+ <path d="M98 202C106 109 173 48 259 43" stroke="#fff" stroke-opacity=".7" stroke-width="5" stroke-linecap="round"/>
+ <path d="M87 220C89 300 145 365 222 379" stroke="#28353d" stroke-width="10" stroke-linecap="round"/>
+ <!-- key shaft, layered bevel -->
+ <path d="M385 167H1090Q1122 167 1138 190L1170 226L1138 263Q1122 282 1094 282H1024V345H966V282H884V320H825V282H385Q350 282 350 247V202Q350 167 385 167Z" fill="#0b1218" stroke="#1b272f" stroke-width="18" stroke-linejoin="round"/>
+ <path d="M385 157H1080Q1113 157 1132 181L1161 218L1131 255Q1114 276 1082 276H1015V334H960V276H878V312H820V276H385Q359 276 359 250V191Q359 157 385 157Z" fill="url(#chrome)" stroke="url(#edge)" stroke-width="7" stroke-linejoin="round"/>
+ <path d="M392 171H1083Q1103 171 1118 190" stroke="#fff" stroke-opacity=".72" stroke-width="5" stroke-linecap="round"/>
+ <path d="M389 263H1092" stroke="#26333b" stroke-opacity=".65" stroke-width="8"/>
+ <path d="M380 275H1082" stroke="url(#lime)" stroke-opacity=".65" stroke-width="4"/>
+ <path d="M1015 276V334H960V276M878 276V312H820V276" fill="url(#chrome)" stroke="#3b4851" stroke-width="4"/>
+ <!-- house emblem -->
+ <path d="M123 203 250 98 377 203" stroke="#0a1116" stroke-width="31" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M123 194 250 89 377 194" stroke="url(#lime)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
+ <path d="M155 188V318H345V188" fill="#0a1117" stroke="url(#chrome)" stroke-width="12" stroke-linejoin="round"/>
+ <path d="M193 215H238V260H193zM261 215H306V260H261zM226 278H273V318H226z" fill="url(#lime)" filter="url(#glow)"/>
+ <path d="M199 220H231M267 220H299" stroke="#fff" stroke-opacity=".45" stroke-width="3"/>
 </g>
 </svg>
