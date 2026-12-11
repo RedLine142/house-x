@@ -2725,3 +2725,40 @@ main.bento-home{max-width:none;padding:18px clamp(16px,2.4vw,36px) 44px}
  .hero-key-pupil{transition:none}
  .hero-key-face.is-blinking .hero-key-lid{animation-duration:100ms}
 }
+
+
+/* EMO-like expression: the two lime window squares themselves move and blink. */
+.hero-key-face{
+  position:absolute;z-index:2;display:block;aspect-ratio:760/460;
+  pointer-events:none;user-select:none;overflow:visible;
+}
+.hero-key-eye{
+  position:absolute;display:block;
+  width:5.92%;height:9.78%;
+  border-radius:2px;
+  left:0;top:0;
+  background:linear-gradient(145deg,#eaff91 0%,#c6ff32 42%,#9bdc16 100%);
+  border:1px solid rgba(237,255,177,.42);
+  box-shadow:0 0 7px rgba(198,255,50,.92),0 0 17px rgba(198,255,50,.48),inset 0 1px 3px rgba(255,255,255,.34);
+  transform:translate(var(--eye-x,0px),var(--eye-y,0px)) scaleY(1);
+  transform-origin:center;
+  transition:transform 150ms cubic-bezier(.2,.7,.25,1),filter 150ms ease;
+  will-change:transform;
+}
+.hero-key-eye:after{
+  content:"";position:absolute;inset:2px 3px auto;height:1px;
+  background:rgba(255,255,255,.5);opacity:.8;
+}
+.hero-key-eye-left{left:25.4%;top:46.74%}
+.hero-key-eye-right{left:34.34%;top:46.74%}
+.hero-key-face.is-blinking .hero-key-eye{
+  transform:translate(var(--eye-x,0px),var(--eye-y,0px)) scaleY(.055);
+  filter:brightness(1.35);
+  transition:transform 85ms ease-in,filter 85ms ease-in;
+}
+@media(max-width:760px){
+ .hero-key-eye{transition:transform 260ms ease,filter 150ms ease}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-key-eye{transition:none}
+}
