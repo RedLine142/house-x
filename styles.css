@@ -1854,3 +1854,25 @@ main.bento-home{max-width:none;padding:18px clamp(16px,2.4vw,36px) 44px}
 @media(max-width:760px){.bento-home>.brand-hero.brand-hero-centered{min-height:0;padding:34px 22px 52px}.brand-hero-layout{grid-template-columns:1fr;gap:30px}.brand-hero-centered .brand-hero-copy{padding:8px 0 0}.brand-hero-centered .live-label{margin-bottom:23px!important;font-size:8px}.brand-hero-centered .brand-lockup-word{font-size:35px}.brand-hero-centered .brand-lockup-house{font-size:clamp(78px,17vw,112px)}.brand-hero-centered .brand-hero-copy>p{max-width:500px;margin-top:19px!important;font-size:14px!important}.brand-hero-centered .brand-hero-copy>.brand-hero-tagline{font-size:10px!important}.brand-hero-centered .hero-actions{margin-top:22px;gap:14px}.hero-directions{min-height:390px;height:390px;padding-bottom:0;gap:5px}.hero-direction{padding:12px 8px;border-radius:10px}.hero-direction-content{left:11px;right:9px;bottom:13px;min-width:145px}.hero-direction-content b{font-size:17px}.hero-direction-content small{font-size:9px}.hero-direction-content i{font-size:8px;margin-top:10px}.hero-direction-meta{font-size:7px}}
 @media(max-width:480px){.bento-home>.brand-hero.brand-hero-centered{padding:28px 15px 48px}.brand-hero-centered .brand-lockup-word{font-size:30px}.brand-hero-centered .brand-lockup-house{font-size:clamp(66px,17vw,84px)}.brand-hero-centered .brand-hero-copy>p{font-size:12px!important}.brand-hero-centered .hero-actions{align-items:flex-start;flex-direction:column}.brand-hero-centered .hero-actions .neon-button{width:100%;justify-content:space-between}.hero-directions{height:370px;min-height:370px;gap:4px}.hero-direction{padding:10px 6px}.hero-direction-content{left:8px;right:7px;bottom:10px;min-width:125px}.hero-direction-content b{font-size:14px}.hero-direction-content small{font-size:8px}.hero-direction-content i{font-size:7px}.hero-direction-meta{font-size:6px;letter-spacing:.08em}}
 @media(prefers-reduced-motion:reduce){.hero-direction,.hero-direction:before,.hero-direction-content,.hero-direction-meta{transition:none!important}}
+
+/* Mobile: turn the direction picker into a vertical touch-friendly accordion. */
+@media(max-width:760px){
+ .hero-directions{display:flex;flex-direction:column;height:auto;min-height:0;overflow:visible;gap:7px;padding:0 0 4px}
+ .hero-direction,.hero-direction:first-child{flex:0 0 58px;min-height:58px;padding:13px 15px;border-radius:10px}
+ .hero-direction:hover,.hero-direction:focus-visible,.hero-direction:focus-within{flex:0 0 180px;min-height:180px;transform:none}
+ .hero-direction-meta{writing-mode:horizontal-tb;transform:none;font-size:8px;letter-spacing:.13em}
+ .hero-direction-content{left:15px;right:14px;bottom:14px;min-width:0;opacity:0;transform:translateY(10px)}
+ .hero-direction:first-child .hero-direction-content{opacity:1;transform:none}
+ .hero-direction:hover .hero-direction-content,.hero-direction:focus-visible .hero-direction-content,.hero-direction:focus-within .hero-direction-content{opacity:1;transform:translateY(0)}
+ .hero-direction:hover .hero-direction-meta,.hero-direction:focus-visible .hero-direction-meta,.hero-direction:focus-within .hero-direction-meta{opacity:0}
+ .hero-directions:has(.hero-direction:hover) .hero-direction:not(:hover){flex:0 0 58px}
+ .hero-directions:has(.hero-direction:hover) .hero-direction:first-child:not(:hover) .hero-direction-content{opacity:0;transform:translateY(10px)}
+ .hero-directions:has(.hero-direction:hover) .hero-direction:first-child:not(:hover) .hero-direction-meta{opacity:1}
+}
+@media(max-width:480px){
+ .hero-direction,.hero-direction:first-child{flex-basis:54px;min-height:54px}
+ .hero-direction:hover,.hero-direction:focus-visible,.hero-direction:focus-within{flex-basis:172px;min-height:172px}
+ .hero-direction-meta{font-size:7px}
+ .hero-direction-content b{font-size:18px}
+ .hero-direction-content small{font-size:9px}
+}
