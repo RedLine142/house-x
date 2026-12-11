@@ -422,11 +422,12 @@
     if(target && (type!=="pointerout" || !target.contains(event.relatedTarget))) target.classList.remove("is-pressed");
   },{passive:true}));
 
-  // Back-to-top control appears after the visitor passes half of the page.
+  // Back-to-top control appears after the visitor passes 25% of the page.
   const backToTop = document.getElementById("backToTop");
   if (backToTop) {
     const updateBackToTop = () => {
-      backToTop.classList.toggle("is-visible", window.scrollY > (document.documentElement.scrollHeight - window.innerHeight) / 2);
+      const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+      backToTop.classList.toggle("is-visible", window.scrollY > scrollableHeight * 0.25);
     };
     window.addEventListener("scroll", updateBackToTop, {passive:true});
     window.addEventListener("resize", updateBackToTop);
