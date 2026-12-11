@@ -2092,9 +2092,9 @@ main.bento-home{max-width:none;padding:18px clamp(16px,2.4vw,36px) 44px}
 .newbuild-feature .manifesto-aside .manifesto-cta:hover{background:#293b1d;transform:translateY(-2px);box-shadow:0 6px 16px rgba(20,32,15,.16)}
 .newbuild-feature .manifesto-aside .manifesto-cta:active{transform:translateY(0)}
 
-/* Service directions: centered heading and balanced four-card grid. */
+/* Service directions: centered heading and balanced three-card grid. */
 .bento-home>.service-row{
-  grid-template-columns:repeat(4,minmax(0,1fr));
+  grid-template-columns:repeat(3,minmax(0,1fr));
   align-items:stretch;
   gap:12px;
   padding:24px;
