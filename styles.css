@@ -2367,3 +2367,72 @@ main.bento-home{max-width:none;padding:18px clamp(16px,2.4vw,36px) 44px}
  .brand-lockup-final .brand-mark{width:58px;height:56px}
  .brand-lockup-final .brand-wordmark-image{width:min(72%,240px)}
 }
+
+
+/* KEY-HOUSE custom identity: oversized key artwork + independent wordmark. */
+.brand-hero-centered .brand-hero-copy{position:relative;z-index:1;overflow:visible}
+.brand-hero-centered .brand-lockup-final{
+  position:relative;display:flex;align-items:center;justify-content:flex-start;
+  width:100%;min-height:clamp(120px,15vw,178px);margin:0;padding:0;
+  overflow:visible;isolation:isolate;
+}
+.brand-lockup-final .hero-key-watermark{
+  position:absolute;z-index:0;pointer-events:none;user-select:none;
+  width:clamp(510px,64vw,850px);max-width:none;height:auto;
+  left:clamp(18px,4vw,70px);top:clamp(-168px,-13vw,-105px);
+  opacity:.30;transform:rotate(-7deg);
+  filter:drop-shadow(0 16px 28px rgba(0,0,0,.4));
+}
+.brand-lockup-final .brand-name-main{
+  position:relative;z-index:2;display:block;
+  font-size:clamp(48px,5.2vw,76px);line-height:.98;
+  letter-spacing:-.075em;font-weight:900;color:#dce4e8;
+  text-shadow:0 3px 14px rgba(0,0,0,.55);
+}
+.brand-lockup-final .brand-name-main b{
+  color:#c6ff3d;font-weight:950;
+  text-shadow:0 0 22px rgba(198,255,61,.12);
+}
+.brand-hero-centered .brand-hero-layout{overflow:visible}
+.brand-hero-centered .hero-directions{position:relative;z-index:2}
+.brand-hero-centered{overflow:hidden}
+
+/* Compact sidebar emblem: house inside the key bow, absolutely no wordmark. */
+.sidebar .brand{
+  display:flex;align-items:center;justify-content:center;
+  min-height:58px;padding:0 0 46px;margin:0;
+}
+.sidebar .brand-symbol{
+  display:grid;place-items:center;flex:0 0 48px;
+  width:48px;height:48px;min-width:48px;margin:0;padding:0;
+  border:0;border-radius:50%;background:transparent!important;
+  color:transparent;font-size:0;overflow:visible;
+}
+.sidebar .brand-symbol img{
+  display:block;width:48px;height:48px;max-width:none;max-height:none;
+  object-fit:contain;filter:drop-shadow(0 3px 8px rgba(0,0,0,.55));
+}
+.sidebar .brand-word{display:none!important}
+.sidebar .brand-symbol svg{display:none!important}
+@media(min-width:761px){
+ .sidebar:not(:hover):not(:focus-within):not(.is-expanded) .brand-symbol,
+ .sidebar.is-scrolling .brand-symbol{width:48px;height:48px;min-width:48px;flex-basis:48px}
+}
+@media(max-width:1100px) and (min-width:761px){
+ .brand-lockup-final .hero-key-watermark{width:clamp(480px,66vw,700px);top:-125px;left:8px}
+ .brand-lockup-final .brand-name-main{font-size:clamp(46px,5vw,62px)}
+}
+@media(max-width:760px){
+ .brand-hero-centered .brand-lockup-final{min-height:115px}
+ .brand-lockup-final .hero-key-watermark{width:min(650px,145vw);left:0;top:-112px;opacity:.24}
+ .brand-lockup-final .brand-name-main{font-size:clamp(42px,10vw,62px)}
+ .sidebar .brand{justify-content:flex-start;padding:0 10px 38px}
+ .sidebar .brand-symbol{width:48px;height:48px;flex-basis:48px}
+}
+@media(max-width:420px){
+ .brand-lockup-final .hero-key-watermark{width:150vw;left:-12px;top:-92px}
+ .brand-lockup-final .brand-name-main{font-size:clamp(38px,9.5vw,48px)}
+}
+@media(prefers-reduced-motion:reduce){
+ .brand-lockup-final .hero-key-watermark{transform:none}
+}
