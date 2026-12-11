@@ -2852,3 +2852,33 @@ main.bento-home{max-width:none;padding:18px clamp(16px,2.4vw,36px) 44px}
   object-fit:contain;animation:none!important;
   transform:none!important;filter:none;
 }
+
+
+/* Sidebar wordmark appears with the expanded navigation; icon-only rail stays compact. */
+@media(min-width:761px){
+  .sidebar .brand{gap:11px;justify-content:flex-start}
+  .sidebar .brand-word{
+    display:block!important;flex:0 1 auto;width:auto;
+    max-width:0;opacity:0;overflow:hidden;white-space:nowrap;
+    color:#f2f5f1;font-size:15px;font-weight:850;
+    letter-spacing:.055em;line-height:1.2;
+    transition:opacity .22s ease,max-width .28s ease;
+  }
+  .sidebar:hover:not(.is-scrolling) .brand-word,
+  .sidebar:focus-within:not(.is-scrolling) .brand-word,
+  .sidebar.is-expanded:not(.is-scrolling) .brand-word{
+    max-width:180px;opacity:1;
+  }
+  .sidebar.is-scrolling .brand-word{max-width:0!important;opacity:0!important}
+}
+@media(max-width:760px){
+  .sidebar .brand{gap:11px}
+  .sidebar .brand-word{
+    display:block!important;flex:0 1 auto;width:auto;
+    max-width:0;opacity:0;overflow:hidden;white-space:nowrap;
+    color:#f2f5f1;font-size:15px;font-weight:850;
+    letter-spacing:.055em;line-height:1.2;
+    transition:opacity .22s ease,max-width .28s ease;
+  }
+  .sidebar.open .brand-word{max-width:180px;opacity:1}
+}
