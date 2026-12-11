@@ -2934,3 +2934,14 @@ main.bento-home{max-width:none;padding:18px clamp(16px,2.4vw,36px) 44px}
   .scroll-heading-reveal,.scroll-item-reveal{opacity:1!important;filter:none!important;transform:none!important;transition:none!important;will-change:auto}
   .reveal-dust{display:none!important}
 }
+
+
+/* Scroll reveal repair: keep dust inside its own element and animate full panels. */
+@media(prefers-reduced-motion:no-preference){
+  .scroll-heading-reveal,.scroll-item-reveal,.scroll-block-reveal{position:relative;isolation:isolate}
+  .scroll-block-reveal{opacity:0;transform:translate3d(46px,10px,0);filter:blur(6px);transition:opacity .82s ease,transform .96s cubic-bezier(.18,.72,.2,1),filter .96s ease;will-change:opacity,transform,filter}
+  .scroll-block-reveal.scroll-revealed{opacity:1;transform:translate3d(0,0,0);filter:none}
+  .scroll-heading-reveal .reveal-dust,.scroll-item-reveal .reveal-dust,.scroll-block-reveal .reveal-dust{position:absolute;inset:0;overflow:hidden}
+}
+@media(max-width:760px) and (prefers-reduced-motion:no-preference){.scroll-block-reveal{transform:translate3d(28px,8px,0);filter:blur(5px)}}
+@media(prefers-reduced-motion:reduce){.scroll-block-reveal{opacity:1!important;transform:none!important;filter:none!important;transition:none!important;will-change:auto}}
