@@ -470,31 +470,4 @@
     });
   }
 
-  // Very light pointer tilt on larger screens; disabled for touch and reduced-motion users.
-  const motionCards = ".universe-card,.property-card,.service-tile,.journal-card";
-  if (window.matchMedia("(hover:hover) and (pointer:fine)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    let activeCard = null;
-    document.addEventListener("pointermove",event => {
-      const card = event.target.closest(motionCards);
-      if (activeCard && activeCard !== card) {
-        activeCard.style.setProperty("--tilt-x","0deg");
-        activeCard.style.setProperty("--tilt-y","0deg");
-      }
-      activeCard = card;
-      if (!card) return;
-      const rect = card.getBoundingClientRect();
-      const x = (event.clientX - rect.left) / Math.max(1,rect.width);
-      const y = (event.clientY - rect.top) / Math.max(1,rect.height);
-      card.style.setProperty("--tilt-x",((x - .5) * 3.2).toFixed(2) + "deg");
-      card.style.setProperty("--tilt-y",((.5 - y) * 3.2).toFixed(2) + "deg");
-    },{passive:true});
-    document.addEventListener("pointerout",event => {
-      const card = event.target.closest(motionCards);
-      if (card && !card.contains(event.relatedTarget)) {
-        card.style.setProperty("--tilt-x","0deg");
-        card.style.setProperty("--tilt-y","0deg");
-        if (activeCard === card) activeCard = null;
-      }
-    },{passive:true});
-  }
 })();
