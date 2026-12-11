@@ -2613,3 +2613,27 @@ main.bento-home{max-width:none;padding:18px clamp(16px,2.4vw,36px) 44px}
  .bento-home>.brand-hero.brand-hero-centered .hero-call,
  .bento-home>.brand-hero.brand-hero-centered .hero-contact-button{transition:none}
 }
+
+
+/* Fine-tune key proportions to match the supplied visual reference. */
+.brand-lockup-final .hero-key-watermark{
+  width:clamp(450px,52vw,590px);
+  left:clamp(-4px,-.4vw,0px);
+  top:clamp(-58px,-6vh,-34px);
+  transform:rotate(-3deg);
+  transform-origin:34% 50%;
+  opacity:.98;
+}
+@keyframes key-hero-float{
+  0%,100%{transform:translateY(0) rotate(-3deg)}
+  50%{transform:translateY(-4px) rotate(-2.6deg)}
+}
+@media(max-width:1100px) and (min-width:761px){
+ .brand-lockup-final .hero-key-watermark{width:clamp(430px,51vw,540px);left:-2px;top:-44px}
+}
+@media(max-width:760px){
+ .brand-lockup-final .hero-key-watermark{width:min(560px,122vw);left:-20px;top:-36px;opacity:.78}
+}
+@media(max-width:480px){
+ .brand-lockup-final .hero-key-watermark{width:min(500px,124vw);left:-22px;top:-26px;opacity:.7}
+}
