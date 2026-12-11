@@ -1906,3 +1906,25 @@ main.bento-home{max-width:none;padding:18px clamp(16px,2.4vw,36px) 44px}
 @media(max-width:480px){
  .hero-direction-meta{font-size:8px;letter-spacing:.12em;padding:7px 10px}
 }
+
+/* Final direction-label treatment and first-panel hover state. */
+.hero-direction-meta{
+ background:rgba(198,255,61,.16);
+ border:1px solid rgba(198,255,61,.62);
+ color:#f5ffe0;
+ box-shadow:0 0 0 1px rgba(198,255,61,.08),0 0 18px rgba(198,255,61,.16),0 5px 16px rgba(0,0,0,.28);
+}
+.hero-direction:first-child:hover .hero-direction-content,
+.hero-direction:first-child:focus-visible .hero-direction-content,
+.hero-direction:first-child:focus-within .hero-direction-content{
+ opacity:1;
+ transform:translateY(0);
+}
+@media(max-width:760px){
+ .hero-direction:first-child:hover .hero-direction-content,
+ .hero-direction:first-child:focus-visible .hero-direction-content,
+ .hero-direction:first-child:focus-within .hero-direction-content{
+  opacity:1;
+  transform:translateY(0);
+ }
+}
