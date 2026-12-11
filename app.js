@@ -381,22 +381,64 @@
   }
 
 
-  // Subtle motion layer: counters, section reveals and tactile card feedback.
+  // Scroll choreography: headings first, then content blocks arriving from right to left.
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if ("IntersectionObserver" in window && !reduceMotion) {
-    const revealTargets = document.querySelectorAll(".universe-heading,.manifesto-copy,.service-intro,.process-head,.journal-top,.about-strip,.contact-panel");
-    const sectionObserver = new IntersectionObserver(entries => entries.forEach(entry => {
-      if (entry.isIntersecting) { entry.target.classList.add("motion-in"); sectionObserver.unobserve(entry.target); }
-    }), {threshold:0.12});
-    revealTargets.forEach(el => { el.classList.add("motion-section"); sectionObserver.observe(el); });
+    const headingTargets = document.querySelectorAll(
+      ".catalog-section .section-top,.service-intro-heading,.process-head,.journal-top,.contact-copy,.about-message,.quick-title,.manifesto-copy"
+    );
+    headingTargets.forEach(el => el.classList.add("scroll-heading-reveal"));
 
+    const groupSelectors = [
+      ".manifesto-band .manifesto-aside",
+      ".quick-search > label,.quick-search > button",
+      ".catalog-controls",
+      ".property-grid > .property-card",
+      ".service-row > .service-tile",
+      ".process-steps > article",
+      ".journal-track > .journal-card",
+      ".contact-form"
+    ];
+    const grouped = new Map();
+    groupSelectors.forEach(selector => document.querySelectorAll(selector).forEach(el => {
+      const parent = el.parentElement;
+      if (!grouped.has(parent)) grouped.set(parent, []);
+      grouped.get(parent).push(el);
+    }));
+
+    grouped.forEach(items => {
+      const ordered = items.slice().sort((a,b) => {
+        if (a === b) return 0;
+        return a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
+      });
+      ordered.forEach((el,index) => {
+        el.classList.add("scroll-item-reveal");
+        el.style.setProperty("--reveal-delay", (180 + (ordered.length - index - 1) * 105) + "ms");
+      });
+    });
+
+    const revealObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      el.classList.add("scroll-revealed");
+      const dust = document.createElement("span");
+      dust.className = "reveal-dust";
+      dust.setAttribute("aria-hidden","true");
+      el.appendChild(dust);
+      dust.addEventListener("animationend", () => dust.remove(), {once:true});
+      revealObserver.unobserve(el);
+    }), {threshold:0.12, rootMargin:"0px 0px -5% 0px"});
+
+    headingTargets.forEach(el => revealObserver.observe(el));
+    grouped.forEach(items => items.forEach(el => revealObserver.observe(el)));
+    
     const counter = document.getElementById("journalCount");
     if (counter && !counter.dataset.countAnimated) {
       const counterObserver = new IntersectionObserver(entries => entries.forEach(entry => {
         if (!entry.isIntersecting) return;
         counterObserver.unobserve(counter);
         counter.dataset.countAnimated = "true";
-        const target = Number(counter.dataset.countTarget || (counter.textContent.match(/\d+/)||[0])[0]);
+        const target = Number(counter.dataset.countTarget || (counter.textContent.match(/\\d+/)||[0])[0]);
         const suffix = " МАТЕРИАЛОВ";
         const duration = 850, startTime = performance.now();
         const tick = now => {
