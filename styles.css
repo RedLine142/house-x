@@ -1937,3 +1937,82 @@ main.bento-home{max-width:none;padding:18px clamp(16px,2.4vw,36px) 44px}
 .brand-hero-centered .brand-lockup-image{display:block;width:min(100%,520px);max-width:100%;max-height:210px;height:auto;object-fit:contain;object-position:left center;margin:0;}
 @media(max-width:760px){.brand-hero-centered .brand-lockup-image{width:min(100%,460px);max-height:185px;}}
 @media(max-width:480px){.brand-hero-centered .brand-lockup-image{width:100%;max-height:155px;}}
+
+
+/* KEY-HOUSE premium logo finish: restrained chrome glow and masked light sweep. */
+.brand-hero-centered .brand-lockup{
+  position:relative;
+  display:inline-block;
+  isolation:isolate;
+  width:min(100%,520px);
+  overflow:hidden;
+  border-radius:3px;
+}
+.brand-hero-centered .brand-lockup:before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:12% 9%;
+  border-radius:50%;
+  background:rgba(207,224,235,.13);
+  filter:blur(28px);
+  opacity:.72;
+  pointer-events:none;
+  animation:keyHouseGlow 7s ease-in-out infinite;
+}
+.brand-hero-centered .brand-lockup-image{
+  position:relative;
+  z-index:0;
+  display:block;
+  width:100%;
+  max-width:100%;
+  max-height:210px;
+  height:auto;
+  object-fit:contain;
+  object-position:left center;
+  margin:0;
+  filter:drop-shadow(0 5px 9px rgba(0,0,0,.24)) drop-shadow(0 0 7px rgba(207,224,235,.17));
+}
+.brand-hero-centered .brand-lockup:after{
+  content:"";
+  position:absolute;
+  z-index:1;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(112deg,transparent 35%,rgba(255,255,255,.04) 42%,rgba(255,255,255,.76) 49%,rgba(225,240,255,.22) 54%,transparent 62%);
+  background-size:230% 100%;
+  background-position:130% 0;
+  mix-blend-mode:screen;
+  -webkit-mask-image:url("assets/loggg.png");
+  mask-image:url("assets/loggg.png");
+  -webkit-mask-repeat:no-repeat;
+  mask-repeat:no-repeat;
+  -webkit-mask-size:100% 100%;
+  mask-size:100% 100%;
+  -webkit-mask-position:left center;
+  mask-position:left center;
+  animation:keyHouseShine 9s ease-in-out infinite;
+}
+@keyframes keyHouseShine{
+  0%,62%{background-position:130% 0;opacity:0}
+  68%{opacity:.9}
+  84%{background-position:-30% 0;opacity:.72}
+  90%,100%{background-position:-30% 0;opacity:0}
+}
+@keyframes keyHouseGlow{
+  0%,100%{opacity:.48;transform:scale(.94)}
+  50%{opacity:.9;transform:scale(1.05)}
+}
+@media(max-width:760px){
+  .brand-hero-centered .brand-lockup{width:min(100%,460px)}
+  .brand-hero-centered .brand-lockup-image{max-height:185px}
+}
+@media(max-width:480px){
+  .brand-hero-centered .brand-lockup{width:100%}
+  .brand-hero-centered .brand-lockup-image{max-height:155px}
+}
+@media(prefers-reduced-motion:reduce){
+  .brand-hero-centered .brand-lockup:before,
+  .brand-hero-centered .brand-lockup:after{animation:none!important}
+  .brand-hero-centered .brand-lockup:after{display:none}
+}
