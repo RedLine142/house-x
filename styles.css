@@ -2151,3 +2151,11 @@ main.bento-home{max-width:none;padding:18px clamp(16px,2.4vw,36px) 44px}
  .bento-home>.service-row .service-intro{align-items:flex-start}
  .bento-home>.service-row .service-intro-heading{gap:7px}
 }
+
+/* Editorial rail has a fixed viewport height; only horizontal navigation remains. */
+.journal-track{height:340px;grid-auto-rows:340px}
+.journal-card{height:340px;min-height:340px}
+@media(max-width:560px){
+ .journal-track{height:320px;grid-auto-rows:320px}
+ .journal-card{height:320px;min-height:320px}
+}
