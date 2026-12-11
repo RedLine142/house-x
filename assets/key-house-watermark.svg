@@ -27,7 +27,7 @@
  <path d="M123 203 250 98 377 203" stroke="#0a1116" stroke-width="31" stroke-linecap="round" stroke-linejoin="round"/>
  <path d="M123 194 250 89 377 194" stroke="url(#lime)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
  <path d="M155 188V318H345V188" fill="#0a1117" stroke="url(#chrome)" stroke-width="12" stroke-linejoin="round"/>
- <path d="M193 215H238V260H193zM261 215H306V260H261zM226 278H273V318H226z" fill="url(#lime)" filter="url(#glow)"/>
+ <path d="M193 215H238V260H193zM261 215H306V260H261zM236 278H283V318H236z" fill="url(#lime)" filter="url(#glow)"/>
  <path d="M199 220H231M267 220H299" stroke="#fff" stroke-opacity=".45" stroke-width="3"/>
 </g>
 </svg>
