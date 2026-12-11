@@ -2749,9 +2749,8 @@ main.bento-home{max-width:none;padding:18px clamp(16px,2.4vw,36px) 44px}
   content:"";position:absolute;inset:2px 3px auto;height:1px;
   background:rgba(255,255,255,.5);opacity:.8;
 }
-/* Keep both eye centers fixed while changing their size by 4%. */
-.hero-key-eye-left{left:25.5184%;top:46.9356%;width:5.6832%;height:9.3888%}
-.hero-key-eye-right{left:34.2216%;top:46.5444%;width:6.1568%;height:10.1712%}
+.hero-key-eye-left{left:25.4%;top:46.74%;width:5.92%;height:9.78%}
+.hero-key-eye-right{left:34.34%;top:46.74%;width:5.92%;height:9.78%}
 .hero-key-face.is-blinking .hero-key-eye{
   transform:translate(var(--eye-x,0px),var(--eye-y,0px)) scaleY(.055);
   filter:brightness(1.35);
