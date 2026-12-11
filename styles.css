@@ -2762,3 +2762,40 @@ main.bento-home{max-width:none;padding:18px clamp(16px,2.4vw,36px) 44px}
 @media(prefers-reduced-motion:reduce){
  .hero-key-eye{transition:none}
 }
+
+
+/* The lower lime window is the companion's animated mouth. */
+.hero-key-mouth{
+  position:absolute;display:block;
+  left:31.05%;top:60.43%;width:6.18%;height:8.7%;
+  border-radius:2px;
+  background:linear-gradient(145deg,#eaff91 0%,#c6ff32 42%,#9bdc16 100%);
+  border:1px solid rgba(237,255,177,.42);
+  box-shadow:0 0 7px rgba(198,255,50,.88),0 0 16px rgba(198,255,50,.42),inset 0 1px 3px rgba(255,255,255,.32);
+  transform-origin:center;
+  animation:key-house-mouth-idle 4.8s ease-in-out infinite;
+  will-change:transform,filter;
+}
+.hero-key-mouth:after{
+  content:"";position:absolute;inset:2px 3px auto;height:1px;
+  background:rgba(255,255,255,.46);
+}
+@keyframes key-house-mouth-idle{
+  0%,72%,100%{transform:scale(1,1);filter:brightness(1)}
+  78%{transform:scale(1.08,.82);filter:brightness(1.12)}
+  84%{transform:scale(.96,1.08);filter:brightness(1.04)}
+  90%{transform:scale(1,1);filter:brightness(1)}
+}
+.hero-key-face.is-speaking .hero-key-mouth{
+  animation:key-house-mouth-talk 150ms ease-in-out infinite alternate;
+  border-radius:3px;
+  box-shadow:0 0 9px rgba(198,255,50,.98),0 0 21px rgba(198,255,50,.62),inset 0 1px 3px rgba(255,255,255,.4);
+}
+@keyframes key-house-mouth-talk{
+  from{transform:scale(.88,.68);filter:brightness(1.08)}
+  to{transform:scale(1.12,1.16);filter:brightness(1.28)}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-key-mouth{animation:none}
+ .hero-key-face.is-speaking .hero-key-mouth{animation:none;transform:scale(1.04,.92)}
+}
