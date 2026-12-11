@@ -1930,3 +1930,10 @@ main.bento-home{max-width:none;padding:18px clamp(16px,2.4vw,36px) 44px}
   transform:translateY(0);
  }
 }
+
+
+/* Supplied transparent Key House logo in the homepage hero. */
+.brand-hero-centered .brand-lockup{display:block;width:100%;min-height:0;margin:0;}
+.brand-hero-centered .brand-lockup-image{display:block;width:min(100%,520px);max-width:100%;max-height:210px;height:auto;object-fit:contain;object-position:left center;margin:0;}
+@media(max-width:760px){.brand-hero-centered .brand-lockup-image{width:min(100%,460px);max-height:185px;}}
+@media(max-width:480px){.brand-hero-centered .brand-lockup-image{width:100%;max-height:155px;}}
