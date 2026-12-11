@@ -471,4 +471,63 @@
     });
   }
 
+
+  // The three-window house becomes a quiet little companion.
+  const keyArtwork = document.querySelector(".brand-lockup-final .hero-key-watermark");
+  const keyFace = document.querySelector(".brand-lockup-final .hero-key-face");
+  if (keyArtwork && keyFace) {
+    const placeKeyFace = () => {
+      const imageRect = keyArtwork.getBoundingClientRect();
+      const hostRect = keyFace.parentElement.getBoundingClientRect();
+      keyFace.style.left = (imageRect.left - hostRect.left) + "px";
+      keyFace.style.top = (imageRect.top - hostRect.top) + "px";
+      keyFace.style.width = imageRect.width + "px";
+      keyFace.style.height = imageRect.height + "px";
+    };
+    if (keyArtwork.complete) placeKeyFace();
+    else keyArtwork.addEventListener("load", placeKeyFace, {once:true});
+    window.addEventListener("resize", placeKeyFace, {passive:true});
+
+    const keyPupils = keyFace.querySelectorAll(".hero-key-pupil");
+    const desktopPointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (desktopPointer.matches && !motionPreference.matches) {
+      let pointerFrame = 0, pointerX = window.innerWidth / 2, pointerY = window.innerHeight / 2;
+      window.addEventListener("pointermove", event => {
+        pointerX = event.clientX;
+        pointerY = event.clientY;
+        if (pointerFrame) return;
+        pointerFrame = window.requestAnimationFrame(() => {
+          pointerFrame = 0;
+          const rect = keyFace.getBoundingClientRect();
+          const eyeCenterX = rect.left + rect.width * .3283;
+          const eyeCenterY = rect.top + rect.height * .5163;
+          const dx = Math.max(-4.2, Math.min(4.2, (pointerX - eyeCenterX) / Math.max(1, rect.width) * 13));
+          const dy = Math.max(-3.2, Math.min(3.2, (pointerY - eyeCenterY) / Math.max(1, rect.height) * 10));
+          keyPupils.forEach(pupil => { pupil.style.transform = "translate(calc(-50% + " + dx.toFixed(2) + "px), calc(-50% + " + dy.toFixed(2) + "px))"; });
+        });
+      }, {passive:true});
+    }
+
+    if (!motionPreference.matches) {
+      let blinkTimer = 0;
+      const scheduleBlink = () => {
+        blinkTimer = window.setTimeout(() => {
+          if (!document.hidden) {
+            keyFace.classList.add("is-blinking");
+            window.setTimeout(() => keyFace.classList.remove("is-blinking"), 240);
+          }
+          scheduleBlink();
+        }, 2400 + Math.random() * 3000);
+      };
+      scheduleBlink();
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+          window.clearTimeout(blinkTimer);
+          keyFace.classList.remove("is-blinking");
+        } else scheduleBlink();
+      });
+    }
+  }
+
 })();
