@@ -491,7 +491,7 @@
     const eyes = Array.from(keyFace.querySelectorAll(".hero-key-eye"));
     const desktopPointer = window.matchMedia("(hover: hover) and (pointer: fine)");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let glanceTimer = 0, blinkTimer = 0, pointerFrame = 0;
+    let glanceTimer = 0, blinkTimer = 0, mouthTimer = 0, pointerFrame = 0;
     let pointerX = window.innerWidth * .5, pointerY = window.innerHeight * .5;
     let glanceX = 0, glanceY = 0;
 
@@ -529,6 +529,17 @@
     }
 
     if (!reducedMotion.matches) {
+      const scheduleMouth = () => {
+        mouthTimer = window.setTimeout(() => {
+          if (!document.hidden) {
+            keyFace.classList.add("is-speaking");
+            window.setTimeout(() => keyFace.classList.remove("is-speaking"), 650 + Math.random() * 500);
+          }
+          scheduleMouth();
+        }, 5200 + Math.random() * 5200);
+      };
+      scheduleMouth();
+
       const scheduleBlink = () => {
         blinkTimer = window.setTimeout(() => {
           if (!document.hidden) {
@@ -551,8 +562,10 @@
         if (document.hidden) {
           window.clearTimeout(blinkTimer);
           window.clearTimeout(glanceTimer);
-          keyFace.classList.remove("is-blinking");
+          window.clearTimeout(mouthTimer);
+          keyFace.classList.remove("is-blinking","is-speaking");
         } else {
+          scheduleMouth();
           scheduleBlink();
         }
       });
