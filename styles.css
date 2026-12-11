@@ -2637,3 +2637,47 @@ main.bento-home{max-width:none;padding:18px clamp(16px,2.4vw,36px) 44px}
 @media(max-width:480px){
  .brand-lockup-final .hero-key-watermark{width:min(500px,124vw);left:-22px;top:-26px;opacity:.7}
 }
+
+
+/* Final layout refinement: bring direction cards back toward the copy column. */
+@media(min-width:761px){
+ .bento-home>.brand-hero.brand-hero-centered .brand-hero-layout{
+   grid-template-columns:minmax(0,1.42fr) minmax(290px,1fr);
+   gap:clamp(12px,1.35vw,20px);
+ }
+}
+@media(min-width:761px) and (max-width:1100px){
+ .bento-home>.brand-hero.brand-hero-centered .brand-hero-layout{
+   grid-template-columns:minmax(0,1.32fr) minmax(270px,1fr);
+   gap:12px;
+ }
+}
+/* Mobile direction cards are horizontal rows with horizontal captions. */
+@media(max-width:760px){
+ .bento-home>.brand-hero.brand-hero-centered .hero-directions{
+   display:flex;flex-direction:column;align-items:stretch;
+   width:100%;margin:0;gap:8px;
+ }
+ .bento-home>.brand-hero.brand-hero-centered .hero-direction{
+   width:100%;min-width:0;min-height:58px;flex:0 0 58px;
+   display:flex;flex-direction:row;align-items:flex-start;
+   padding:12px 15px;
+ }
+ .bento-home>.brand-hero.brand-hero-centered .hero-direction-meta{
+   writing-mode:horizontal-tb!important;
+   text-orientation:mixed;transform:none!important;
+   align-self:flex-start;white-space:normal;
+   font-size:9px;letter-spacing:.1em;
+ }
+ .bento-home>.brand-hero.brand-hero-centered .hero-direction-content{
+   left:15px;right:14px;bottom:12px;
+ }
+}
+@media(max-width:480px){
+ .bento-home>.brand-hero.brand-hero-centered .hero-direction{
+   min-height:54px;flex-basis:54px;padding:11px 13px;
+ }
+ .bento-home>.brand-hero.brand-hero-centered .hero-direction-meta{
+   font-size:8px;letter-spacing:.09em;
+ }
+}
