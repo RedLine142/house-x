@@ -2789,3 +2789,52 @@ main.bento-home{max-width:none;padding:18px clamp(16px,2.4vw,36px) 44px}
    margin:2em 0 0 12px!important;
  }
 }
+
+
+/* Final hero adjustment: keep the left identity fixed, widen the panel track,
+   restore smooth accordion easing, and move the location signature as one unit. */
+@media(min-width:761px){
+  .bento-home>.brand-hero.brand-hero-centered .brand-hero-layout{
+    grid-template-columns:minmax(0,1.28fr) minmax(360px,1.08fr);
+    gap:clamp(9px,1vw,14px);
+  }
+  .bento-home>.brand-hero.brand-hero-centered .hero-direction{
+    transition:flex-grow .78s cubic-bezier(.2,.75,.2,1),border-color .4s,transform .55s;
+  }
+}
+@media(min-width:761px) and (max-width:1100px){
+  .bento-home>.brand-hero.brand-hero-centered .brand-hero-layout{
+    grid-template-columns:minmax(0,1.18fr) minmax(325px,1.04fr);
+    gap:9px;
+  }
+}
+.bento-home>.brand-hero.brand-hero-centered .live-label{
+  display:flex!important;
+  flex-direction:row;
+  align-items:center;
+  justify-content:flex-start;
+  gap:12px;
+  width:max-content;
+  max-width:100%;
+  margin:3em 0 0!important;
+  padding-left:clamp(20px,3vw,48px);
+  white-space:nowrap;
+}
+.bento-home>.brand-hero.brand-hero-centered .live-label i{
+  display:block;
+  order:0;
+  flex:0 0 10px;
+  width:10px;
+  height:10px;
+  margin:0;
+}
+.bento-home>.brand-hero.brand-hero-centered .live-label>span{
+  display:block;
+  order:1;
+}
+@media(max-width:760px){
+  .bento-home>.brand-hero.brand-hero-centered .live-label{
+    margin:2.8em 0 0!important;
+    padding-left:12px;
+  }
+}
