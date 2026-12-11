@@ -104,7 +104,7 @@
  </div>
 </section>
 <section class="journal-section" id="journal">
- <div class="journal-top"><div><span class="eyebrow"><i></i> ЖУРНАЛ ПРОСТРАНСТВА</span><a href="journal/" aria-label="Открыть все статьи журнала КЛЮЧ-ХАУС" style="display:inline-block;color:inherit;text-decoration:none"><h2>Идеи для<br><em>следующего шага.</em></h2></a></div><div class="journal-tools"><span class="journal-note">ПОЛЕЗНОЕ / КЛЮЧ-ХАУС</span><span class="journal-count" id="journalCount">08 МАТЕРИАЛОВ</span></div></div>
+ <div class="journal-top"><div><span class="eyebrow"><i></i> ЖУРНАЛ ПРОСТРАНСТВА</span><a href="journal/" aria-label="Открыть все статьи журнала КЛЮЧ-ХАУС" style="display:inline-block;color:inherit;text-decoration:none"><h2>Идеи для<br><em>следующего шага.</em></h2></a></div><div class="journal-tools"><span class="journal-note">ПОЛЕЗНОЕ / КЛЮЧ-ХАУС</span><span class="journal-count" id="journalCount">… МАТЕРИАЛОВ</span></div></div>
  <div class="journal-carousel" aria-label="Статьи журнала КЛЮЧ-ХАУС">
   <button class="journal-control journal-prev" id="journalPrev" type="button" aria-label="Предыдущие статьи"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
   <div class="journal-track" id="journalTrack" tabindex="0"></div>
@@ -122,4 +122,6 @@
 </div>
 <button class="back-to-top" id="backToTop" type="button" aria-label="Наверх" title="Наверх"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg></button>
 <div class="modal" id="propertyModal" aria-hidden="true"><div class="modal-backdrop" data-close></div><div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" data-close aria-label="Закрыть">×</button><div id="modalContent"></div></div></div>
+
+<script>(() => { const counter=document.getElementById("journalCount"); if(!counter)return; fetch("journal/",{cache:"no-cache"}).then(response=>{if(!response.ok)throw new Error("archive fetch failed");return response.text();}).then(markup=>{const archive=new DOMParser().parseFromString(markup,"text/html");const total=archive.querySelectorAll(".archive-grid > .archive-card").length;if(total)counter.textContent=String(total).padStart(2,"0")+" МАТЕРИАЛОВ";}).catch(error=>console.warn("Journal counter:",error)); })();</script>
 </body></html>
