@@ -2764,3 +2764,28 @@ main.bento-home{max-width:none;padding:18px clamp(16px,2.4vw,36px) 44px}
 }
 
 
+
+
+/* Widen the five hero direction panels toward the left side. */
+@media(min-width:761px){
+ .bento-home>.brand-hero.brand-hero-centered .brand-hero-layout{
+   grid-template-columns:minmax(0,1.28fr) minmax(340px,1fr);
+   gap:clamp(10px,1.1vw,16px);
+ }
+}
+@media(min-width:761px) and (max-width:1100px){
+ .bento-home>.brand-hero.brand-hero-centered .brand-hero-layout{
+   grid-template-columns:minmax(0,1.18fr) minmax(315px,1fr);
+   gap:10px;
+ }
+}
+/* The location signature sits below the actions, close to the hero edge. */
+.bento-home>.brand-hero.brand-hero-centered .brand-hero-copy>.live-label{
+  display:block;width:max-content;max-width:100%;
+  margin:2.2em 0 0!important;
+}
+@media(max-width:760px){
+ .bento-home>.brand-hero.brand-hero-centered .brand-hero-copy>.live-label{
+   margin:2em 0 0 12px!important;
+ }
+}
