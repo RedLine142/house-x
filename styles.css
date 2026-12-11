@@ -2319,3 +2319,51 @@ main.bento-home{max-width:none;padding:18px clamp(16px,2.4vw,36px) 44px}
 @media(prefers-reduced-motion:reduce){
  .brand-hero-centered .brand-lockup-composed:before{animation:none}
 }
+
+
+/* FINAL LOG2 logo composition — real isolated crops, no CSS masking. */
+.brand-hero-centered .brand-lockup-final{
+  position:relative;display:flex;align-items:center;justify-content:flex-start;
+  gap:18px;width:100%;max-width:490px;min-height:0;margin:0;padding:0;
+  overflow:visible;isolation:isolate;border-radius:0;
+}
+.brand-lockup-final .brand-mark{
+  display:block;flex:0 0 auto;width:clamp(74px,8vw,104px);height:clamp(70px,7.6vw,96px);
+  object-fit:contain;filter:brightness(1.7) contrast(1.08) drop-shadow(0 5px 9px rgba(0,0,0,.32));
+}
+.brand-lockup-final .brand-wordmark-image{
+  display:block;flex:0 1 330px;width:min(68%,330px);height:auto;max-height:62px;
+  object-fit:contain;filter:brightness(1.8) contrast(1.04) drop-shadow(0 4px 8px rgba(0,0,0,.25));
+}
+.brand-hero-centered .brand-lockup-final:before,
+.brand-hero-centered .brand-lockup-final:after{display:none!important;content:none!important}
+.sidebar .brand-symbol{
+  display:grid;place-items:center;box-sizing:border-box;
+  width:44px;height:44px;min-width:44px;flex:0 0 44px;
+  margin:0;padding:0;border:0;border-radius:0;background:none!important;
+  filter:none!important;overflow:visible;
+}
+.sidebar .brand-symbol img{
+  display:block;width:40px;height:40px;max-width:100%;max-height:100%;
+  object-fit:contain;filter:brightness(1.75) contrast(1.08) drop-shadow(0 2px 4px rgba(0,0,0,.35));
+}
+.sidebar .brand-symbol svg{display:none!important}
+@media(min-width:761px){
+ .sidebar:not(:hover):not(:focus-within):not(.is-expanded) .brand-symbol,
+ .sidebar.is-scrolling .brand-symbol{width:44px;height:44px;min-width:44px;flex:0 0 44px}
+}
+@media(max-width:1100px) and (min-width:761px){
+ .brand-hero-centered .brand-lockup-final{gap:12px}
+ .brand-lockup-final .brand-mark{width:76px;height:72px}
+ .brand-lockup-final .brand-wordmark-image{width:min(68%,285px)}
+}
+@media(max-width:760px){
+ .brand-hero-centered .brand-lockup-final{gap:12px;max-width:100%}
+ .brand-lockup-final .brand-mark{width:clamp(62px,18vw,82px);height:clamp(60px,17vw,78px)}
+ .brand-lockup-final .brand-wordmark-image{width:min(70%,270px);max-height:48px}
+}
+@media(max-width:390px){
+ .brand-hero-centered .brand-lockup-final{gap:8px}
+ .brand-lockup-final .brand-mark{width:58px;height:56px}
+ .brand-lockup-final .brand-wordmark-image{width:min(72%,240px)}
+}
