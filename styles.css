@@ -2681,3 +2681,47 @@ main.bento-home{max-width:none;padding:18px clamp(16px,2.4vw,36px) 44px}
    font-size:8px;letter-spacing:.09em;
  }
 }
+
+
+/* KEY-HOUSE companion: subtle pupils, natural blink, desktop cursor tracking. */
+.hero-key-face{
+  position:absolute;z-index:1;display:block;aspect-ratio:760/460;
+  pointer-events:none;user-select:none;overflow:visible;
+}
+.hero-key-pupil{
+  position:absolute;display:block;width:1.55%;height:2.45%;
+  border-radius:50%;background:#101a12;
+  border:1px solid rgba(198,255,50,.92);
+  box-shadow:0 0 5px rgba(198,255,50,.5),inset 0 0 2px rgba(0,0,0,.9);
+  transform:translate(-50%,-50%);
+  transition:transform 150ms ease-out;
+  will-change:transform;
+}
+.hero-key-pupil:after{
+  content:"";position:absolute;width:27%;height:27%;left:20%;top:16%;
+  border-radius:50%;background:rgba(255,255,255,.9);
+}
+.hero-key-pupil-left{left:28.36%;top:51.63%}
+.hero-key-pupil-right{left:37.30%;top:51.63%}
+.hero-key-lid{
+  position:absolute;display:block;left:0;top:0;width:5.92%;height:9.78%;
+  border-radius:5px;background:linear-gradient(145deg,#17221a,#07100c);
+  border:1px solid rgba(198,255,50,.35);
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.12),0 0 7px rgba(0,0,0,.65);
+  transform:scaleY(0);transform-origin:center;
+  opacity:0;pointer-events:none;
+}
+.hero-key-lid-left{left:25.4%;top:46.74%}
+.hero-key-lid-right{left:34.34%;top:46.74%}
+.hero-key-face.is-blinking .hero-key-lid{
+  animation:key-house-eye-blink 190ms cubic-bezier(.35,.05,.6,1) both;
+}
+.hero-key-face.is-blinking .hero-key-lid-right{animation-delay:24ms}
+@keyframes key-house-eye-blink{
+  0%,100%{transform:scaleY(0);opacity:0}
+  38%,62%{transform:scaleY(1);opacity:1}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-key-pupil{transition:none}
+ .hero-key-face.is-blinking .hero-key-lid{animation-duration:100ms}
+}
