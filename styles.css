@@ -2053,3 +2053,93 @@ main.bento-home{max-width:none;padding:18px clamp(16px,2.4vw,36px) 44px}
     transform:none;
   }
 }
+
+
+/* KLEUCH-HOUSE: concise copy, aligned service cards and clean editorial rail. */
+/* Hero: one clear promise and a true call action. */
+.brand-hero-lead{max-width:390px;font-size:clamp(14px,1.15vw,16px);line-height:1.55}
+.brand-hero-tagline{margin-top:12px}
+.hero-call-button{
+  display:inline-flex;align-items:center;justify-content:center;gap:14px;
+  min-height:46px;padding:0 22px;border:1px solid rgba(220,230,235,.28);
+  border-radius:999px;background:rgba(220,230,235,.07);color:#edf3f5;
+  font-size:10px;font-weight:900;letter-spacing:.1em;
+  transition:background .25s,border-color .25s,transform .25s;
+}
+.hero-call-button:hover{background:rgba(220,230,235,.15);border-color:#dce5eb88;transform:translateY(-2px)}
+.hero-call-button span{color:var(--acid);font-size:15px}
+.hero-direction-meta{writing-mode:horizontal-tb;transform:none;font-size:9px;letter-spacing:.11em}
+.hero-direction-content small{max-width:210px}
+
+/* New-build feature: high-contrast type and CTA consistent with the site's pill controls. */
+.bento-home>.newbuild-feature{
+  background:linear-gradient(135deg,#d9ff91 0%,#c6f66a 62%,#b5e45a 100%);
+  border:1px solid rgba(198,255,61,.28);
+  color:#14200f;
+}
+.newbuild-feature .manifesto-mark{border-color:rgba(20,32,15,.22);color:#14200f}
+.newbuild-feature .manifesto-copy .eyebrow{color:#40542b}
+.newbuild-feature .manifesto-copy h2,
+.newbuild-feature .manifesto-copy h2 em{color:#14200f}
+.newbuild-feature .manifesto-copy p{color:#34432b;font-size:11px;line-height:1.55}
+.newbuild-feature .benefit-points span{color:#40542b}
+.newbuild-feature .benefit-points b{color:#182414}
+.newbuild-feature .manifesto-aside .manifesto-cta{
+  min-height:44px;padding:0 18px;border:1px solid #14200f;border-radius:999px;
+  background:#14200f;color:#f5f8ed;font-size:9px;font-weight:800;
+  box-shadow:none;white-space:nowrap;
+}
+.newbuild-feature .manifesto-aside .manifesto-cta:hover{background:#293b1d;transform:translateY(-2px);box-shadow:0 6px 16px rgba(20,32,15,.16)}
+.newbuild-feature .manifesto-aside .manifesto-cta:active{transform:translateY(0)}
+
+/* Service directions: centered heading and balanced four-card grid. */
+.bento-home>.service-row{
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  align-items:stretch;
+  gap:12px;
+  padding:24px;
+}
+.bento-home>.service-row .service-intro{
+  grid-column:1/-1;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+  width:100%;
+  min-width:0;
+  padding:8px 18px 18px;
+  margin:0;
+  background:transparent;
+}
+.service-intro h2{margin:8px 0 0}
+.service-intro p{max-width:260px;margin:0;text-align:right}
+.bento-home>.service-row .service-tile{grid-column:auto;min-width:0}
+.service-tile>small{max-width:100%;font-size:9px;line-height:1.5}
+@media(max-width:900px){
+ .bento-home>.service-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .bento-home>.service-row .service-intro{grid-column:1/-1}
+}
+@media(max-width:560px){
+ .bento-home>.service-row{grid-template-columns:1fr;padding:18px}
+ .bento-home>.service-row .service-intro{align-items:flex-start;flex-direction:column;padding:8px 10px 12px;gap:8px}
+ .service-intro p{text-align:left}
+ .bento-home>.service-row .service-tile{min-height:160px;padding:17px}
+}
+
+/* Journal cards: fixed-height row, no vertical scrollbar; arrows control horizontal movement. */
+.journal-track{
+  align-items:stretch;
+  grid-auto-rows:1fr;
+  overflow-x:auto;
+  overflow-y:hidden;
+  scrollbar-width:none;
+  padding:0 0 2px;
+}
+.journal-track::-webkit-scrollbar{display:none}
+.journal-card{height:100%;min-height:330px}
+.journal-photo{height:142px;min-height:142px;flex:0 0 142px}
+.journal-caption{min-height:0;overflow:hidden}
+.journal-caption h3{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.journal-caption p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.journal-read{margin-top:auto}
+@media(max-width:560px){.journal-card{min-height:310px}.journal-photo{height:132px;min-height:132px;flex-basis:132px}}
