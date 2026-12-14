@@ -2884,64 +2884,36 @@ main.bento-home{max-width:none;padding:18px clamp(16px,2.4vw,36px) 44px}
 }
 
 
-/* KLYUCH-HOUSE / cinematic entrance and scroll choreography */
-@keyframes kh-arrive-from-right{
-  0%{opacity:0;transform:translate3d(58px,0,0);filter:blur(8px)}
-  68%{opacity:1;filter:blur(0)}
-  100%{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}
-}
-@keyframes kh-logo-arrive{
-  0%{opacity:0;transform:translate3d(-18px,18px,0) scale(.975);filter:blur(10px)}
-  100%{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}
-}
-@keyframes kh-copy-arrive{
-  0%{opacity:0;transform:translate3d(-14px,12px,0);filter:blur(7px)}
-  100%{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}
-}
-@keyframes kh-dust-dissipate{
-  0%{opacity:.82;transform:translate3d(0,0,0) scale(1);clip-path:inset(0 0 0 0)}
-  55%{opacity:.5}
-  100%{opacity:0;transform:translate3d(-34px,-5px,0) scale(1.025);clip-path:inset(0 100% 0 0)}
-}
+/* KLYUCH-HOUSE / restrained, lightweight entrance and scroll choreography */
+@keyframes kh-arrive-from-right{from{opacity:0;transform:translate3d(34px,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes kh-logo-arrive{from{opacity:0;transform:translate3d(-12px,10px,0) scale(.985)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+@keyframes kh-copy-arrive{from{opacity:0;transform:translate3d(-10px,8px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
 @media(prefers-reduced-motion:no-preference){
-  .brand-hero .brand-lockup-final{animation:kh-logo-arrive 1.05s cubic-bezier(.18,.72,.2,1) .18s both}
-  .brand-hero .brand-hero-lead{opacity:0;animation:kh-copy-arrive .78s cubic-bezier(.18,.72,.2,1) .82s both}
-  .brand-hero .hero-actions{opacity:0;animation:kh-copy-arrive .78s cubic-bezier(.18,.72,.2,1) 1.02s both}
-  .brand-hero .live-label{opacity:0;animation:kh-copy-arrive .78s cubic-bezier(.18,.72,.2,1) 1.18s both}
-  .brand-hero .hero-direction{opacity:0;animation:kh-arrive-from-right .82s cubic-bezier(.18,.72,.2,1) both}
-  .brand-hero .hero-direction:nth-child(5){animation-delay:1.16s}
-  .brand-hero .hero-direction:nth-child(4){animation-delay:1.29s}
-  .brand-hero .hero-direction:nth-child(3){animation-delay:1.42s}
-  .brand-hero .hero-direction:nth-child(2){animation-delay:1.55s}
-  .brand-hero .hero-direction:nth-child(1){animation-delay:1.68s}
-
-  .scroll-heading-reveal{opacity:0;transform:translate3d(24px,8px,0);filter:blur(6px);transition:opacity .72s ease,transform .82s cubic-bezier(.18,.72,.2,1),filter .82s ease}
-  .scroll-heading-reveal.scroll-revealed{opacity:1;transform:none;filter:none}
-  .scroll-item-reveal{position:relative;opacity:0;transform:translate3d(48px,8px,0);filter:blur(7px);transition:opacity .78s ease,transform .9s cubic-bezier(.18,.72,.2,1),filter .9s ease;transition-delay:var(--reveal-delay,180ms);will-change:opacity,transform,filter}
-  .scroll-item-reveal.scroll-revealed{opacity:1;transform:translate3d(0,0,0);filter:none}
-  .reveal-dust{position:absolute;z-index:8;inset:0;display:block;pointer-events:none;border-radius:inherit;opacity:.8;background-image:radial-gradient(circle,rgba(226,255,164,.72) 0 1px,transparent 1.8px),radial-gradient(circle,rgba(255,255,255,.48) 0 .8px,transparent 1.7px),linear-gradient(100deg,rgba(198,255,61,.16),rgba(198,255,61,0) 68%);background-size:13px 13px,19px 19px,100% 100%;background-position:0 0,7px 5px,0 0;mix-blend-mode:screen;animation:kh-dust-dissipate 1.05s cubic-bezier(.2,.7,.25,1) forwards}
+ .brand-hero .brand-lockup-final{animation:kh-logo-arrive .78s cubic-bezier(.2,.72,.2,1) .12s both}
+ .brand-hero .brand-hero-lead{opacity:0;animation:kh-copy-arrive .62s cubic-bezier(.2,.72,.2,1) .62s both}
+ .brand-hero .hero-actions{opacity:0;animation:kh-copy-arrive .62s cubic-bezier(.2,.72,.2,1) .78s both}
+ .brand-hero .live-label{opacity:0;animation:kh-copy-arrive .62s cubic-bezier(.2,.72,.2,1) .9s both}
+ .brand-hero .hero-direction{opacity:0;animation:kh-arrive-from-right .68s cubic-bezier(.2,.72,.2,1) both}
+ .brand-hero .hero-direction:nth-child(5){animation-delay:.92s}
+ .brand-hero .hero-direction:nth-child(4){animation-delay:1.04s}
+ .brand-hero .hero-direction:nth-child(3){animation-delay:1.16s}
+ .brand-hero .hero-direction:nth-child(2){animation-delay:1.28s}
+ .brand-hero .hero-direction:nth-child(1){animation-delay:1.4s}
+ .scroll-heading-reveal{opacity:0;transform:translate3d(16px,5px,0);transition:opacity .48s ease,transform .58s cubic-bezier(.2,.72,.2,1);transition-delay:100ms}
+ .scroll-heading-reveal.scroll-revealed{opacity:1;transform:none}
+ .scroll-item-reveal{position:relative;opacity:0;transform:translate3d(30px,5px,0);transition:opacity .58s ease,transform .68s cubic-bezier(.2,.72,.2,1);transition-delay:var(--reveal-delay,220ms)}
+ .scroll-item-reveal.scroll-revealed{opacity:1;transform:none}
+ .scroll-block-reveal{position:relative;opacity:0;transform:translate3d(38px,7px,0);transition:opacity .68s ease,transform .78s cubic-bezier(.2,.72,.2,1)}
+ .scroll-block-reveal.scroll-revealed{opacity:1;transform:none}
 }
 @media(max-width:760px) and (prefers-reduced-motion:no-preference){
-  .brand-hero .hero-direction:nth-child(5){animation-delay:1.05s}
-  .brand-hero .hero-direction:nth-child(4){animation-delay:1.17s}
-  .brand-hero .hero-direction:nth-child(3){animation-delay:1.29s}
-  .brand-hero .hero-direction:nth-child(2){animation-delay:1.41s}
-  .brand-hero .hero-direction:nth-child(1){animation-delay:1.53s}
-  .scroll-item-reveal{transform:translate3d(28px,8px,0);filter:blur(5px)}
+ .scroll-item-reveal{transform:translate3d(20px,4px,0)}
+ .scroll-block-reveal{transform:translate3d(24px,5px,0)}
 }
 @media(prefers-reduced-motion:reduce){
-  .brand-hero .brand-lockup-final,.brand-hero .brand-hero-lead,.brand-hero .hero-actions,.brand-hero .live-label,.brand-hero .hero-direction{opacity:1!important;animation:none!important;filter:none!important;transform:none!important}
-  .scroll-heading-reveal,.scroll-item-reveal{opacity:1!important;filter:none!important;transform:none!important;transition:none!important;will-change:auto}
-  .reveal-dust{display:none!important}
+ .brand-hero .brand-lockup-final,.brand-hero .brand-hero-lead,.brand-hero .hero-actions,.brand-hero .live-label,.brand-hero .hero-direction{opacity:1!important;animation:none!important;transform:none!important}
+ .scroll-heading-reveal,.scroll-item-reveal,.scroll-block-reveal{opacity:1!important;transform:none!important;transition:none!important}
 }
-
-
-/* Scroll reveal repair: keep dust inside its own element and animate full panels. */
-@media(prefers-reduced-motion:no-preference){
-  .scroll-heading-reveal,.scroll-item-reveal,.scroll-block-reveal{position:relative;isolation:isolate}
-  .scroll-block-reveal{opacity:0;transform:translate3d(46px,10px,0);filter:blur(6px);transition:opacity .82s ease,transform .96s cubic-bezier(.18,.72,.2,1),filter .96s ease;will-change:opacity,transform,filter}
-  .scroll-block-reveal.scroll-revealed{opacity:1;transform:translate3d(0,0,0);filter:none}
-  .scroll-heading-reveal .reveal-dust,.scroll-item-reveal .reveal-dust,.scroll-block-reveal .reveal-dust{position:absolute;inset:0;overflow:hidden}
-}
-@media(max-width:760px) and (prefers-reduced-motion:no-preference){.scroll-block-reveal{transform:translate3d(28px,8px,0);filter:blur(5px)}}
-@media(prefers-reduced-motion:reduce){.scroll-block-reveal{opacity:1!important;transform:none!important;filter:none!important;transition:none!important;will-change:auto}}
+/* Legacy raster shine layers are no longer used: keep the current SVG identity light. */
+.brand-hero-centered .brand-lockup:after{display:none!important;content:none!important}
+.sidebar .brand-symbol{background-image:none!important;filter:none!important}
