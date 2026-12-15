@@ -3164,3 +3164,16 @@ main.bento-home{max-width:none;padding:18px clamp(16px,2.4vw,36px) 44px}
  .brand-lockup-final .hero-key-face{width:88vw!important}
  .brand-lockup-final .brand-name-main{font-size:clamp(38px,10vw,50px)!important}
 }
+
+
+/* Requested final adjustment: rotate the complete shaft 10° counter-clockwise. */
+.brand-lockup-final .hero-key-shaft{
+  transform:rotate(-10deg)!important;
+  transform-origin:32% 50%!important;
+}
+@media(max-width:760px){
+ .brand-lockup-final .hero-key-shaft{
+   transform:rotate(-10deg)!important;
+   transform-origin:32% 50%!important;
+ }
+}
