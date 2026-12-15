@@ -186,3 +186,8 @@ html[data-theme="light"] .legal-content a{color:#456900!important}
 html[data-theme="light"] :is(.archive-card,.seo-article-content,.legal-card) :is(p,li){
   text-shadow:none!important;
 }
+
+/* Светлая тема: акцентное слово в заголовке «Предложения сейчас». */
+html[data-theme="light"] .bento-home #catalog .section-top h2 em{
+  color:#8fbd22!important;
+}
