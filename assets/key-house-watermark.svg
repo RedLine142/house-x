@@ -16,13 +16,7 @@
  <circle cx="250" cy="210" r="144" fill="url(#brushed)" opacity=".6"/>
  <path d="M98 202C106 109 173 48 259 43" stroke="#fff" stroke-opacity=".7" stroke-width="5" stroke-linecap="round"/>
  <path d="M87 220C89 300 145 365 222 379" stroke="#28353d" stroke-width="10" stroke-linecap="round"/>
- <!-- key shaft, layered bevel -->
- <path d="M385 167H640Q670 167 690 190L705 220L690 250Q670 272 640 272H610V326H562V272H522V306H474V272H385Q350 272 350 247V202Q350 167 385 167Z" fill="#0b1218" stroke="#1b272f" stroke-width="18" stroke-linejoin="round"/>
- <path d="M385 157H630Q660 157 680 181L698 218L680 245Q660 266 630 266H600V316H555V266H518V298H472V266H385Q359 266 359 240V191Q359 157 385 157Z" fill="url(#chrome)" stroke="url(#edge)" stroke-width="7" stroke-linejoin="round"/>
- <path d="M392 171H630Q654 171 670 190" stroke="#fff" stroke-opacity=".72" stroke-width="5" stroke-linecap="round"/>
- <path d="M389 253H640" stroke="#26333b" stroke-opacity=".65" stroke-width="8"/>
- <path d="M380 266H630" stroke="url(#lime)" stroke-opacity=".65" stroke-width="4"/>
- <path d="M600 266V316H555V266M518 266V298H472V266" fill="url(#chrome)" stroke="#3b4851" stroke-width="4"/>
+
  <!-- house emblem -->
  <path d="M123 203 250 98 377 203" stroke="#0a1116" stroke-width="31" stroke-linecap="round" stroke-linejoin="round"/>
  <path d="M123 194 250 89 377 194" stroke="url(#lime)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
