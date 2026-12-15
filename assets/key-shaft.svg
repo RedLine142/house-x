@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 460" fill="none">
+<defs>
+ <linearGradient id="keyChrome" x1="315" y1="135" x2="700" y2="285" gradientUnits="userSpaceOnUse">
+  <stop stop-color="#f8fbfc"/><stop offset=".18" stop-color="#b8c0c5"/><stop offset=".38" stop-color="#eef2f3"/><stop offset=".62" stop-color="#77838b"/><stop offset=".82" stop-color="#d5dde1"/><stop offset="1" stop-color="#87939a"/>
+ </linearGradient>
+ <linearGradient id="keyEdge" x1="330" y1="135" x2="740" y2="285" gradientUnits="userSpaceOnUse">
+  <stop stop-color="#fff"/><stop offset=".42" stop-color="#77838b"/><stop offset=".7" stop-color="#e6ecef"/><stop offset="1" stop-color="#27323a"/>
+ </linearGradient>
+ <linearGradient id="keyLime" x1="320" y1="260" x2="745" y2="260" gradientUnits="userSpaceOnUse">
+  <stop stop-color="#a9e51b"/><stop offset=".35" stop-color="#d5ff3f"/><stop offset=".75" stop-color="#b8f51d"/><stop offset="1" stop-color="#76b900"/>
+ </linearGradient>
+ <linearGradient id="toothChrome" x1="0" y1="270" x2="0" y2="335" gradientUnits="userSpaceOnUse">
+  <stop stop-color="#f4f7f8"/><stop offset=".45" stop-color="#aab4ba"/><stop offset="1" stop-color="#67747d"/>
+ </linearGradient>
+ <filter id="keyShadow" x="270" y="115" width="520" height="250" filterUnits="userSpaceOnUse">
+  <feGaussianBlur in="SourceAlpha" stdDeviation="7" result="blur"/><feOffset dy="7"/><feComponentTransfer><feFuncA type="linear" slope=".62"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+ </filter>
+</defs>
+<g filter="url(#keyShadow)">
+ <!-- Main blade with the angular, rounded tip from the new key artwork. -->
+ <path d="M328 145H699Q727 145 744 170L759 202Q765 214 759 226L744 253Q727 276 699 276H328Q302 276 302 250V171Q302 145 328 145Z" fill="#080e13" stroke="#10191f" stroke-width="18" stroke-linejoin="round"/>
+ <path d="M328 137H699Q723 137 741 161L754 197Q759 210 754 222L741 247Q723 267 699 267H328Q312 267 312 250V154Q312 137 328 137Z" fill="url(#keyChrome)" stroke="url(#keyEdge)" stroke-width="7" stroke-linejoin="round"/>
+ <!-- Recessed horizontal channel. -->
+ <rect x="337" y="214" width="356" height="23" rx="11.5" fill="#0b1217" stroke="#dce4e8" stroke-width="3"/>
+ <path d="M329 149H696Q720 149 735 170" stroke="#fff" stroke-opacity=".78" stroke-width="5" stroke-linecap="round"/>
+ <path d="M318 258H704Q727 258 743 239" stroke="url(#keyLime)" stroke-width="7" stroke-linecap="round"/>
+ <!-- Two independent lower teeth, matching the supplied key silhouette. -->
+ <path d="M412 263V322Q412 337 427 337H476Q491 337 491 322V263" fill="#090f14" stroke="#172129" stroke-width="13" stroke-linejoin="round"/>
+ <path d="M421 260V316Q421 327 432 327H470Q481 327 481 316V260" fill="url(#toothChrome)" stroke="url(#keyEdge)" stroke-width="5" stroke-linejoin="round"/>
+ <path d="M426 321H475" stroke="url(#keyLime)" stroke-width="5" stroke-linecap="round"/>
+ <path d="M538 263V322Q538 337 553 337H602Q617 337 617 322V263" fill="#090f14" stroke="#172129" stroke-width="13" stroke-linejoin="round"/>
+ <path d="M547 260V316Q547 327 558 327H596Q607 327 607 316V260" fill="url(#toothChrome)" stroke="url(#keyEdge)" stroke-width="5" stroke-linejoin="round"/>
+ <path d="M552 321H601" stroke="url(#keyLime)" stroke-width="5" stroke-linecap="round"/>
+</g>
+</svg>
