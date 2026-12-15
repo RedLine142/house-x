@@ -48,3 +48,141 @@ html[data-theme="light"] .legal-header a,html[data-theme="light"] .legal-brand{c
 html[data-theme="light"] .theme-toggle{background:#fff;color:#283330;border-color:#d5ddd5}
 .archive-header .theme-toggle,.seo-article-header .theme-toggle{margin-left:14px;flex:none}
 @media(max-width:680px){.theme-toggle .theme-toggle-label{display:none}.theme-toggle{width:38px;min-width:38px;padding:0}.archive-header,.seo-article-header{gap:10px}.archive-nav,.seo-article-nav{align-items:center}}
+
+
+/* Contrast and surface corrections after live browser audit (WCAG AA). */
+html[data-theme="light"]{
+  --bg:#f1f3ef;
+  --panel:#ffffff;
+  --panel2:#e8ede7;
+  --line:#d5ded6;
+  --text:#202a2a;
+  --muted:#586763;
+  --acid:#9acb20;
+  --kh-text:#202a2a;
+  --kh-muted:#586763;
+  --kh-line:#d5ded6;
+}
+html[data-theme="light"] body{color:#202a2a!important}
+html[data-theme="light"] .bento-home,
+html[data-theme="light"] .bento-home .catalog-section,
+html[data-theme="light"] .bento-home .service-row,
+html[data-theme="light"] .bento-home .process-section,
+html[data-theme="light"] .bento-home .journal-section,
+html[data-theme="light"] .bento-home .contact-panel,
+html[data-theme="light"] .bento-home .service-intro,
+html[data-theme="light"] .bento-home .about-strip{
+  color:#202a2a!important;
+}
+html[data-theme="light"] .bento-home :is(h1,h2,h3,h4,p,li,label,small,.section-kicker,.eyebrow,.muted,.quick-title,.quick-search label,.sort-wrap,.property-meta,.property-location,.property-specs,.service-intro-heading,.journal-card-body,.journal-card-meta,.process-steps,.form-heading,.contact-form label,.footer,.footer a){
+  color:#202a2a!important;
+}
+html[data-theme="light"] .bento-home :is(.section-top a,.journal-card a,.property-card a,.service-tile a,.archive-link,.text-link){
+  color:#456900!important;
+}
+html[data-theme="light"] .bento-home :is(.property-card,.service-tile,.journal-card,.quick-panel,.contact-form,.process-steps article,.welcome-card,.side-help,.modal-panel){
+  background:#fff!important;color:#202a2a!important;border-color:#d5ded6!important;
+}
+html[data-theme="light"] .bento-home :is(.property-card,.service-tile,.journal-card) *:not(img):not(svg):not(path){
+  color:inherit;
+}
+html[data-theme="light"] .bento-home :is(.property-price,.price,.property-card .price){
+  color:#202a2a!important;
+}
+html[data-theme="light"] .bento-home :is(.neon-button,.hero-call-button,.filter-tabs button.active,.quick-search button,.contact-form button){
+  color:#18210e!important;
+}
+html[data-theme="light"] .bento-home .brand-hero,
+html[data-theme="light"] .bento-home .brand-hero *:not(.hero-direction-content a){
+  color:inherit;
+}
+html[data-theme="light"] .bento-home .brand-hero-copy,
+html[data-theme="light"] .bento-home .brand-hero-lead,
+html[data-theme="light"] .bento-home .brand-hero .live-label,
+html[data-theme="light"] .bento-home .brand-hero .hero-direction-content,
+html[data-theme="light"] .bento-home .brand-hero .brand-name-main{
+  color:#fff!important;
+}
+html[data-theme="light"] .bento-home .hero-direction-meta{
+  color:#17200e!important;
+}
+html[data-theme="light"] .archive-page{
+  background:#f1f3ef!important;color:#202a2a!important;
+}
+html[data-theme="light"] .archive-header,
+html[data-theme="light"] .archive-main,
+html[data-theme="light"] .archive-footer{
+  background:#f1f3ef!important;color:#202a2a!important;
+}
+html[data-theme="light"] .archive-heading h1,
+html[data-theme="light"] .archive-heading h1 *,
+html[data-theme="light"] .archive-brand,
+html[data-theme="light"] .archive-card h2,
+html[data-theme="light"] .archive-card h3,
+html[data-theme="light"] .archive-card-body,
+html[data-theme="light"] .archive-card-body *{
+  color:#202a2a!important;
+}
+html[data-theme="light"] .archive-nav a,
+html[data-theme="light"] .archive-kicker,
+html[data-theme="light"] .archive-heading h1 em,
+html[data-theme="light"] .archive-card .archive-read,
+html[data-theme="light"] .archive-footer a{
+  color:#456900!important;
+}
+html[data-theme="light"] .archive-intro,
+html[data-theme="light"] .archive-card-body p,
+html[data-theme="light"] .archive-meta,
+html[data-theme="light"] .archive-footer{
+  color:#586763!important;
+}
+html[data-theme="light"] .archive-card{
+  background:#fff!important;color:#202a2a!important;border-color:#d5ded6!important;
+}
+html[data-theme="light"] .seo-article-page{
+  background:#f1f3ef!important;color:#202a2a!important;
+}
+html[data-theme="light"] .seo-article-header,
+html[data-theme="light"] .seo-article-main,
+html[data-theme="light"] .seo-article-content,
+html[data-theme="light"] .seo-article-footer{
+  background:#f1f3ef!important;color:#202a2a!important;
+}
+html[data-theme="light"] .seo-article-main h1,
+html[data-theme="light"] .seo-article-main h2,
+html[data-theme="light"] .seo-article-main h3,
+html[data-theme="light"] .seo-article-content h2,
+html[data-theme="light"] .seo-article-content h3,
+html[data-theme="light"] .seo-article-content strong{
+  color:#202a2a!important;
+}
+html[data-theme="light"] .seo-article-intro,
+html[data-theme="light"] .seo-article-content p,
+html[data-theme="light"] .seo-article-content li,
+html[data-theme="light"] .seo-article-footer{
+  color:#465650!important;
+}
+html[data-theme="light"] .seo-article-content section,
+html[data-theme="light"] .seo-article-content .article-section,
+html[data-theme="light"] .seo-article-cta{
+  background:#fff!important;color:#202a2a!important;border-color:#d5ded6!important;
+}
+html[data-theme="light"] .seo-article-nav a,
+html[data-theme="light"] .seo-breadcrumb a,
+html[data-theme="light"] .seo-kicker,
+html[data-theme="light"] .seo-article-cta a{
+  color:#456900!important;
+}
+html[data-theme="light"] .seo-article-brand{color:#202a2a!important}
+html[data-theme="light"] .legal-header,
+html[data-theme="light"] .legal-card,
+html[data-theme="light"] .legal-content{
+  background:#fff!important;color:#202a2a!important;border-color:#d5ded6!important;
+}
+html[data-theme="light"] .legal-content :is(h1,h2,h3,p,li,strong,a){
+  color:#202a2a!important;
+}
+html[data-theme="light"] .legal-content a{color:#456900!important}
+html[data-theme="light"] :is(.archive-card,.seo-article-content,.legal-card) :is(p,li){
+  text-shadow:none!important;
+}
