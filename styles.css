@@ -3177,3 +3177,24 @@ main.bento-home{max-width:none;padding:18px clamp(16px,2.4vw,36px) 44px}
    transform-origin:32% 50%!important;
  }
 }
+
+
+/* Final silhouette tuning: lower the blade slightly so ring + shaft read as one key. */
+.brand-lockup-final .hero-key-shaft{
+  top:8px!important;
+  transform:rotate(-10deg)!important;
+  transform-origin:32% 50%!important;
+}
+@media(max-width:1100px) and (min-width:761px){
+ .brand-lockup-final .hero-key-shaft{top:9px!important}
+}
+@media(max-width:760px){
+ .brand-lockup-final .hero-key-shaft{
+   top:1.2vw!important;
+   transform:rotate(-10deg)!important;
+   transform-origin:32% 50%!important;
+ }
+}
+@media(max-width:480px){
+ .brand-lockup-final .hero-key-shaft{top:3vw!important}
+}
