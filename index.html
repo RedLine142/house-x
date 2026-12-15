@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ru">
-<head>
+<head><script>try{var khTheme=localStorage.getItem("kh-interface-theme");if(khTheme==="light"||khTheme==="dark")document.documentElement.dataset.theme=khTheme}catch(e){}</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090e11">
 <meta name="description" content="КЛЮЧ-ХАУС — партнёрский подбор новостроек с индивидуальными условиями, квартиры с дизайнерским ремонтом, готовые дома, участки и ремонт под ключ в Кемерово.">
@@ -20,6 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=20261216-no-horizontal-overflow">
+<link rel="stylesheet" href="theme.css?v=20261216-day-theme">
 <script src="properties.js?v=20261215-performance-pass" defer></script><script src="app.js?v=20261215-performance-pass-2" defer></script>
 </head>
 <body>
@@ -46,7 +47,7 @@
 <header class="topbar">
  <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false"><i></i><i></i></button>
  <div class="crumb"><span>КЛЮЧ-ХАУС</span><b> / </b> <span>ВАШ КЛЮЧ К НОВОМУ ДОМУ</span></div>
- <div class="top-actions"><span class="city-chip"><i></i> Кемерово</span><a class="top-contact" href="tel:+79049627770">Позвонить <svg class="ui-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 12.5 12.5 3.5 M6 3.5h6.5V10" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+ <div class="top-actions"><span class="city-chip"><i></i> Кемерово</span><a class="top-contact" href="tel:+79049627770">Позвонить <svg class="ui-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 12.5 12.5 3.5 M6 3.5h6.5V10" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg></a><button class="theme-toggle" type="button" data-theme-toggle aria-label="Включить дневную тему"></button></div>
 </header>
 <main id="overview" class="bento-home">
 <section class="brand-hero brand-hero-centered" id="directions">
@@ -123,4 +124,5 @@
 <div class="modal" id="propertyModal" aria-hidden="true"><div class="modal-backdrop" data-close></div><div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" data-close aria-label="Закрыть">×</button><div id="modalContent"></div></div></div>
 
 <script>(() => { const counter=document.getElementById("journalCount"); if(!counter)return; fetch("journal/",{cache:"no-cache"}).then(response=>{if(!response.ok)throw new Error("archive fetch failed");return response.text();}).then(markup=>{const archive=new DOMParser().parseFromString(markup,"text/html");const total=archive.querySelectorAll(".archive-grid > .archive-card").length;if(total)counter.textContent=String(total).padStart(2,"0")+" МАТЕРИАЛОВ";}).catch(error=>console.warn("Journal counter:",error)); })();</script>
+<script src="theme.js?v=20261216-day-theme" defer></script>
 </body></html>
