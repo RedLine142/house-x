@@ -2959,3 +2959,37 @@ main.bento-home{max-width:none;padding:18px clamp(16px,2.4vw,36px) 44px}
 @media(prefers-reduced-motion:reduce){
   .brand-lockup-final .hero-key-shaft{animation:none;transition:none}
 }
+
+
+/* Reference composition: the shaft tucks underneath the circular bow.
+   Keep both SVGs on the same coordinate plane so the join stays aligned. */
+.brand-lockup-final .hero-key-watermark{
+  z-index:2;
+}
+.brand-lockup-final .hero-key-shaft{
+  z-index:1;
+  width:clamp(420px,48vw,550px);
+  left:clamp(-8px,-.6vw,0px);
+  top:clamp(-58px,-6vh,-34px);
+  transform:rotate(-3deg);
+  transform-origin:34% 50%;
+  filter:drop-shadow(0 10px 16px rgba(0,0,0,.4));
+}
+.brand-lockup-final .hero-key-face{z-index:3}
+.brand-lockup-final .brand-name-main{z-index:4}
+@media(max-width:1100px) and (min-width:761px){
+  .brand-lockup-final .hero-key-shaft{
+    width:clamp(405px,47vw,510px);left:-3px;top:-44px;
+  }
+}
+@media(max-width:760px){
+  .brand-lockup-final .hero-key-shaft{
+    width:min(520px,112vw);left:-20px;top:-36px;
+    transform:rotate(-3deg);opacity:.98;
+  }
+}
+@media(max-width:480px){
+  .brand-lockup-final .hero-key-shaft{
+    width:min(465px,116vw);left:-22px;top:-26px;
+  }
+}
