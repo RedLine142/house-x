@@ -3093,3 +3093,74 @@ main.bento-home{max-width:none;padding:18px clamp(16px,2.4vw,36px) 44px}
  .brand-lockup-final .hero-key-watermark,
  .brand-lockup-final .hero-key-shaft{animation:none!important}
 }
+
+
+/* Source-matched hero lockup. Coordinates follow the supplied 705×476 reference:
+   the ring is 620px wide, the shaft is independently 680px wide and tucks behind it. */
+.bento-home>.brand-hero.brand-hero-centered .brand-lockup-final{
+  position:relative!important;display:block!important;
+  width:100%!important;height:360px!important;min-height:360px!important;
+  margin:0!important;padding:0!important;overflow:visible!important;
+}
+.brand-lockup-final .hero-key-watermark{
+  position:absolute!important;display:block!important;
+  width:620px!important;height:auto!important;max-width:none!important;
+  left:-6px!important;top:10px!important;
+  transform:none!important;opacity:1!important;
+  z-index:2!important;filter:drop-shadow(0 9px 14px rgba(0,0,0,.4))!important;
+  animation:none!important;
+}
+.brand-lockup-final .hero-key-shaft{
+  position:absolute!important;display:block!important;
+  width:680px!important;height:auto!important;max-width:none!important;
+  left:-6px!important;top:-6px!important;
+  transform:none!important;opacity:1!important;
+  z-index:1!important;filter:drop-shadow(0 7px 10px rgba(0,0,0,.35))!important;
+  animation:none!important;
+}
+.brand-lockup-final .hero-key-face{
+  position:absolute!important;display:block!important;
+  width:620px!important;height:auto!important;aspect-ratio:760/460;
+  left:-6px!important;top:10px!important;z-index:3!important;
+}
+.brand-lockup-final .brand-name-main{
+  position:absolute!important;display:block!important;
+  left:28px!important;bottom:0!important;
+  margin:0!important;padding:0!important;
+  font-size:74px!important;line-height:.98!important;
+  letter-spacing:-.075em!important;white-space:nowrap!important;
+  z-index:4!important;
+}
+.brand-hero-centered .brand-hero-copy>.brand-hero-lead{
+  margin-top:34px!important;
+}
+@media(max-width:1100px) and (min-width:761px){
+ .bento-home>.brand-hero.brand-hero-centered .brand-lockup-final{
+   height:330px!important;min-height:330px!important;
+ }
+ .brand-lockup-final .hero-key-watermark{width:560px!important;left:-4px!important;top:8px!important}
+ .brand-lockup-final .hero-key-shaft{width:614px!important;left:-4px!important;top:-5px!important}
+ .brand-lockup-final .hero-key-face{width:560px!important;left:-4px!important;top:8px!important}
+ .brand-lockup-final .brand-name-main{left:25px!important;font-size:66px!important}
+}
+@media(max-width:760px){
+ .bento-home>.brand-hero.brand-hero-centered .brand-lockup-final{
+   width:100%!important;height:52vw!important;min-height:210px!important;max-height:300px!important;
+ }
+ .brand-lockup-final .hero-key-watermark{width:88vw!important;left:-3px!important;top:1.4vw!important}
+ .brand-lockup-final .hero-key-shaft{width:96.5vw!important;left:-3px!important;top:-.8vw!important}
+ .brand-lockup-final .hero-key-face{width:88vw!important;left:-3px!important;top:1.4vw!important}
+ .brand-lockup-final .brand-name-main{
+   left:4vw!important;bottom:0!important;font-size:clamp(42px,10.4vw,70px)!important;
+ }
+ .brand-hero-centered .brand-hero-copy>.brand-hero-lead{margin-top:24px!important}
+}
+@media(max-width:480px){
+ .bento-home>.brand-hero.brand-hero-centered .brand-lockup-final{
+   height:56vw!important;min-height:190px!important;
+ }
+ .brand-lockup-final .hero-key-watermark{width:88vw!important}
+ .brand-lockup-final .hero-key-shaft{width:96.5vw!important}
+ .brand-lockup-final .hero-key-face{width:88vw!important}
+ .brand-lockup-final .brand-name-main{font-size:clamp(38px,10vw,50px)!important}
+}
