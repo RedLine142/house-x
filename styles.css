@@ -3198,3 +3198,40 @@ main.bento-home{max-width:none;padding:18px clamp(16px,2.4vw,36px) 44px}
 @media(max-width:480px){
  .brand-lockup-final .hero-key-shaft{top:3vw!important}
 }
+
+
+/* Viewport-width hardening: prevent decorative/transformed children from
+   expanding the document and creating a page-level horizontal scrollbar. */
+html,body{
+  width:100%;
+  max-width:100%;
+  overflow-x:clip;
+}
+body{position:relative}
+.app-shell,.workspace{
+  min-width:0;
+  max-width:100%;
+}
+.workspace{
+  width:auto;
+  overflow-x:clip;
+}
+main.bento-home{
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  max-width:none;
+}
+.bento-home>*,
+.brand-hero-layout,
+.brand-hero-copy,
+.hero-directions{
+  min-width:0;
+}
+.brand-lockup-final{
+  min-width:0;
+  max-width:100%;
+}
+@supports not (overflow:clip){
+  html,body,.workspace{overflow-x:hidden}
+}
