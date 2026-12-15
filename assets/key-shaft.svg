@@ -12,16 +12,23 @@
  <linearGradient id="tooth" x1="0" y1="195" x2="0" y2="250" gradientUnits="userSpaceOnUse">
   <stop stop-color="#f4f7f8"/><stop offset=".45" stop-color="#aab4ba"/><stop offset="1" stop-color="#67747d"/>
  </linearGradient>
- <filter id="shadow" x="330" y="75" width="460" height="220" filterUnits="userSpaceOnUse">
+ <filter id="shadow" x="320" y="68" width="475" height="285" filterUnits="userSpaceOnUse">
   <feGaussianBlur in="SourceAlpha" stdDeviation="6" result="blur"/><feOffset dy="5"/><feComponentTransfer><feFuncA type="linear" slope=".55"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
  </filter>
 </defs>
 <g filter="url(#shadow)">
- <path d="M365 104H694Q733 104 756 130L780 160L756 190Q733 216 694 216H365Q350 216 350 201V119Q350 104 365 104Z" fill="#080e13" stroke="#10191f" stroke-width="16" stroke-linejoin="round"/>
- <path d="M365 98H694Q730 98 750 124L768 160L750 196Q730 222 694 222H365Q358 222 358 215V105Q358 98 365 98Z" fill="url(#chrome)" stroke="url(#edge)" stroke-width="6" stroke-linejoin="round"/>
- <path d="M384 166H696Q710 166 710 178Q710 190 696 190H384" stroke="#0b1217" stroke-width="8" stroke-linecap="round"/>
- <path d="M367 105H691Q726 105 747 130" stroke="#fff" stroke-opacity=".8" stroke-width="4" stroke-linecap="round"/>
- <path d="M359 208H691Q726 208 756 190" stroke="url(#lime)" stroke-width="6" stroke-linecap="round"/>
+ <path d="M365 104H690Q731 104 756 132L790 160L756 188Q731 216 690 216H365Q350 216 350 201V119Q350 104 365 104Z" fill="#080e13" stroke="#10191f" stroke-width="16" stroke-linejoin="round"/>
+ <path d="M365 98H690Q727 98 751 128L780 160L751 192Q727 222 690 222H365Q358 222 358 215V105Q358 98 365 98Z" fill="url(#chrome)" stroke="url(#edge)" stroke-width="6" stroke-linejoin="round"/>
+ <defs>
+  <clipPath id="bladeTextureClip">
+   <path d="M365 101H690Q728 101 753 130L783 160L753 190Q728 219 690 219H365Q355 219 355 207V113Q355 101 365 101Z"/>
+  </clipPath>
+ </defs>
+ <g clip-path="url(#bladeTextureClip)">
+  <path d="M384 166H696Q710 166 710 178Q710 190 696 190H384" stroke="#0b1217" stroke-width="8" stroke-linecap="round"/>
+  <path d="M367 105H690Q726 105 750 132" stroke="#fff" stroke-opacity=".8" stroke-width="4" stroke-linecap="round"/>
+  <path d="M359 208H690Q726 208 753 190" stroke="url(#lime)" stroke-width="6" stroke-linecap="round"/>
+ </g>
  <path d="M500 211V242Q500 252 511 252H544Q555 252 555 242V211" fill="#090f14" stroke="#172129" stroke-width="9" stroke-linejoin="round"/>
  <path d="M507 207V238Q507 245 514 245H541Q548 245 548 238V207" fill="url(#tooth)" stroke="url(#edge)" stroke-width="4" stroke-linejoin="round"/>
  <path d="M512 242H543" stroke="url(#lime)" stroke-width="4" stroke-linecap="round"/>
