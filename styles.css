@@ -3039,3 +3039,57 @@ main.bento-home{max-width:none;padding:18px clamp(16px,2.4vw,36px) 44px}
    width:160vw;left:-42px;top:-96px;opacity:1;
  }
 }
+
+
+/* Corrected compact hero logo: scale the complete key assembly as one unit.
+   Both SVGs share the same 760x460 canvas; only the ring layer sits above the shaft. */
+.bento-home>.brand-hero.brand-hero-centered .brand-lockup-final{
+  height:clamp(250px,29vh,290px)!important;
+  min-height:0!important;
+}
+.brand-lockup-final .hero-key-watermark,
+.brand-lockup-final .hero-key-shaft{
+  width:clamp(560px,52vw,700px)!important;
+  max-width:none!important;height:auto!important;
+  left:0!important;top:-20px!important;
+  transform:rotate(0deg)!important;
+  transform-origin:32% 50%!important;
+}
+.brand-lockup-final .hero-key-shaft{
+  z-index:1!important;
+  filter:drop-shadow(0 8px 13px rgba(0,0,0,.38))!important;
+}
+.brand-lockup-final .hero-key-watermark{
+  z-index:2!important;
+  opacity:1!important;
+  filter:drop-shadow(0 12px 20px rgba(0,0,0,.48))!important;
+}
+.brand-lockup-final .hero-key-face{z-index:3!important}
+.brand-lockup-final .brand-name-main{
+  left:8px!important;bottom:0!important;
+  font-size:clamp(48px,4.5vw,64px)!important;
+  line-height:.98!important;
+  z-index:4!important;
+}
+@media(max-width:1100px) and (min-width:761px){
+ .bento-home>.brand-hero.brand-hero-centered .brand-lockup-final{height:250px!important}
+ .brand-lockup-final .hero-key-watermark,
+ .brand-lockup-final .hero-key-shaft{width:clamp(520px,56vw,620px)!important;left:-4px!important;top:-14px!important}
+ .brand-lockup-final .brand-name-main{font-size:clamp(46px,4.8vw,56px)!important}
+}
+@media(max-width:760px){
+ .bento-home>.brand-hero.brand-hero-centered .brand-lockup-final{height:clamp(210px,58vw,260px)!important}
+ .brand-lockup-final .hero-key-watermark,
+ .brand-lockup-final .hero-key-shaft{width:min(590px,128vw)!important;left:-16px!important;top:-12px!important}
+ .brand-lockup-final .brand-name-main{font-size:clamp(42px,9vw,56px)!important;left:2px!important}
+}
+@media(max-width:480px){
+ .bento-home>.brand-hero.brand-hero-centered .brand-lockup-final{height:205px!important}
+ .brand-lockup-final .hero-key-watermark,
+ .brand-lockup-final .hero-key-shaft{width:126vw!important;left:-14px!important;top:-8px!important}
+ .brand-lockup-final .brand-name-main{font-size:clamp(38px,9vw,46px)!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .brand-lockup-final .hero-key-watermark,
+ .brand-lockup-final .hero-key-shaft{animation:none!important}
+}
