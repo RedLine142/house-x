@@ -17,11 +17,11 @@
  </filter>
 </defs>
 <g filter="url(#shadow)">
- <path d="M365 104H710Q740 104 757 128L772 154Q778 166 772 178L757 202Q740 224 710 224H365Q350 224 350 208V120Q350 104 365 104Z" fill="#080e13" stroke="#10191f" stroke-width="16" stroke-linejoin="round"/>
- <path d="M365 98H710Q737 98 754 121L767 151Q772 163 767 175L754 197Q737 216 710 216H365Q358 216 358 207V107Q358 98 365 98Z" fill="url(#chrome)" stroke="url(#edge)" stroke-width="6" stroke-linejoin="round"/>
+ <path d="M365 104H694Q733 104 756 130L780 160L756 190Q733 216 694 216H365Q350 216 350 201V119Q350 104 365 104Z" fill="#080e13" stroke="#10191f" stroke-width="16" stroke-linejoin="round"/>
+ <path d="M365 98H694Q730 98 750 124L768 160L750 196Q730 222 694 222H365Q358 222 358 215V105Q358 98 365 98Z" fill="url(#chrome)" stroke="url(#edge)" stroke-width="6" stroke-linejoin="round"/>
  <path d="M384 166H696Q710 166 710 178Q710 190 696 190H384" stroke="#0b1217" stroke-width="8" stroke-linecap="round"/>
- <path d="M367 105H707Q733 105 749 126" stroke="#fff" stroke-opacity=".8" stroke-width="4" stroke-linecap="round"/>
- <path d="M359 208H710Q737 208 756 187" stroke="url(#lime)" stroke-width="6" stroke-linecap="round"/>
+ <path d="M367 105H691Q726 105 747 130" stroke="#fff" stroke-opacity=".8" stroke-width="4" stroke-linecap="round"/>
+ <path d="M359 208H691Q726 208 756 190" stroke="url(#lime)" stroke-width="6" stroke-linecap="round"/>
  <path d="M500 211V242Q500 252 511 252H544Q555 252 555 242V211" fill="#090f14" stroke="#172129" stroke-width="9" stroke-linejoin="round"/>
  <path d="M507 207V238Q507 245 514 245H541Q548 245 548 238V207" fill="url(#tooth)" stroke="url(#edge)" stroke-width="4" stroke-linejoin="round"/>
  <path d="M512 242H543" stroke="url(#lime)" stroke-width="4" stroke-linecap="round"/>
