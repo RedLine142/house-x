@@ -2993,3 +2993,49 @@ main.bento-home{max-width:none;padding:18px clamp(16px,2.4vw,36px) 44px}
     width:min(465px,116vw);left:-22px;top:-26px;
   }
 }
+
+
+/* Exact reference alignment: both SVG layers share one canvas and scale.
+   The shaft sits slightly higher and passes behind the unchanged circular bow. */
+.brand-lockup-final .hero-key-watermark{
+  width:clamp(620px,67vw,930px);
+  left:clamp(-34px,-2.5vw,-10px);
+  top:clamp(-115px,-12vh,-76px);
+  transform:rotate(-3deg);
+  transform-origin:32% 50%;
+  z-index:2;
+}
+.brand-lockup-final .hero-key-shaft{
+  width:clamp(620px,67vw,930px);
+  left:clamp(-34px,-2.5vw,-10px);
+  top:calc(clamp(-115px,-12vh,-76px) - 40px);
+  transform:rotate(-3deg);
+  transform-origin:32% 50%;
+  z-index:1;
+  filter:drop-shadow(0 10px 18px rgba(0,0,0,.42));
+}
+.brand-lockup-final .hero-key-face{z-index:3}
+.brand-lockup-final .brand-name-main{z-index:4}
+@media(max-width:1100px) and (min-width:761px){
+ .brand-lockup-final .hero-key-watermark,
+ .brand-lockup-final .hero-key-shaft{
+   width:clamp(590px,70vw,760px);left:-28px;top:-84px;
+ }
+ .brand-lockup-final .hero-key-shaft{top:-124px}
+}
+@media(max-width:760px){
+ .brand-lockup-final .hero-key-watermark{
+   width:min(720px,150vw);left:-36px;top:-70px;opacity:.9;
+ }
+ .brand-lockup-final .hero-key-shaft{
+   width:min(720px,150vw);left:-36px;top:-116px;opacity:1;
+ }
+}
+@media(max-width:480px){
+ .brand-lockup-final .hero-key-watermark{
+   width:160vw;left:-42px;top:-55px;opacity:.9;
+ }
+ .brand-lockup-final .hero-key-shaft{
+   width:160vw;left:-42px;top:-96px;opacity:1;
+ }
+}
