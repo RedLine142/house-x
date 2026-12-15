@@ -2921,3 +2921,41 @@ main.bento-home{max-width:none;padding:18px clamp(16px,2.4vw,36px) 44px}
 /* Journal imagery: let the browser defer off-screen photos. */
 .journal-photo{overflow:hidden}
 .journal-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+
+
+/* Independent replacement key layer: same coordinate canvas as the untouched house-and-ring SVG. */
+.brand-lockup-final .hero-key-shaft{
+  position:absolute;z-index:1;display:block;pointer-events:none;user-select:none;
+  width:var(--hero-key-width,clamp(510px,64vw,850px));max-width:none;height:auto;
+  left:var(--hero-key-left,clamp(18px,4vw,70px));
+  top:var(--hero-key-top,clamp(-168px,-13vw,-105px));
+  opacity:1;transform:rotate(var(--hero-key-rotation,-7deg));
+  transform-origin:50% 50%;
+  filter:drop-shadow(0 13px 22px rgba(0,0,0,.42));
+  transition:transform .45s cubic-bezier(.2,.7,.25,1);
+  animation:var(--hero-key-animation,none);
+}
+@keyframes hero-key-shaft-float{
+  0%,100%{transform:rotate(var(--hero-key-rotation,-7deg)) translateY(0)}
+  50%{transform:rotate(var(--hero-key-rotation,-7deg)) translateY(-5px)}
+}
+@media(max-width:1100px) and (min-width:761px){
+  .brand-lockup-final .hero-key-shaft{
+    --hero-key-width:clamp(480px,66vw,700px);
+    --hero-key-top:-125px;--hero-key-left:8px;
+  }
+}
+@media(max-width:760px){
+  .brand-lockup-final .hero-key-shaft{
+    --hero-key-width:min(650px,145vw);--hero-key-left:0px;--hero-key-top:-112px;
+    opacity:.98;
+  }
+}
+@media(max-width:420px){
+  .brand-lockup-final .hero-key-shaft{
+    --hero-key-width:150vw;--hero-key-left:-12px;--hero-key-top:-92px;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .brand-lockup-final .hero-key-shaft{animation:none;transition:none}
+}
