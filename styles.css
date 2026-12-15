@@ -3112,7 +3112,7 @@ main.bento-home{max-width:none;padding:18px clamp(16px,2.4vw,36px) 44px}
 }
 .brand-lockup-final .hero-key-shaft{
   position:absolute!important;display:block!important;
-  width:680px!important;height:auto!important;max-width:none!important;
+  width:716px!important;height:auto!important;max-width:none!important;
   left:-6px!important;top:-6px!important;
   transform:none!important;opacity:1!important;
   z-index:1!important;filter:drop-shadow(0 7px 10px rgba(0,0,0,.35))!important;
@@ -3139,7 +3139,7 @@ main.bento-home{max-width:none;padding:18px clamp(16px,2.4vw,36px) 44px}
    height:330px!important;min-height:330px!important;
  }
  .brand-lockup-final .hero-key-watermark{width:560px!important;left:-4px!important;top:8px!important}
- .brand-lockup-final .hero-key-shaft{width:614px!important;left:-4px!important;top:-5px!important}
+ .brand-lockup-final .hero-key-shaft{width:646px!important;left:-4px!important;top:-5px!important}
  .brand-lockup-final .hero-key-face{width:560px!important;left:-4px!important;top:8px!important}
  .brand-lockup-final .brand-name-main{left:25px!important;font-size:66px!important}
 }
@@ -3148,7 +3148,7 @@ main.bento-home{max-width:none;padding:18px clamp(16px,2.4vw,36px) 44px}
    width:100%!important;height:52vw!important;min-height:210px!important;max-height:300px!important;
  }
  .brand-lockup-final .hero-key-watermark{width:88vw!important;left:-3px!important;top:1.4vw!important}
- .brand-lockup-final .hero-key-shaft{width:96.5vw!important;left:-3px!important;top:-.8vw!important}
+ .brand-lockup-final .hero-key-shaft{width:101.6vw!important;left:-3px!important;top:-.8vw!important}
  .brand-lockup-final .hero-key-face{width:88vw!important;left:-3px!important;top:1.4vw!important}
  .brand-lockup-final .brand-name-main{
    left:4vw!important;bottom:0!important;font-size:clamp(42px,10.4vw,70px)!important;
@@ -3160,7 +3160,7 @@ main.bento-home{max-width:none;padding:18px clamp(16px,2.4vw,36px) 44px}
    height:56vw!important;min-height:190px!important;
  }
  .brand-lockup-final .hero-key-watermark{width:88vw!important}
- .brand-lockup-final .hero-key-shaft{width:96.5vw!important}
+ .brand-lockup-final .hero-key-shaft{width:101.6vw!important}
  .brand-lockup-final .hero-key-face{width:88vw!important}
  .brand-lockup-final .brand-name-main{font-size:clamp(38px,10vw,50px)!important}
 }
