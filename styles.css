@@ -3277,3 +3277,58 @@ main.bento-home{
 /* Partners heading inset: align title and description away from the outer edge. */
 .bento-home>.partners-section .partners-heading{padding:8px 18px 0;margin-bottom:22px}
 @media(max-width:760px){.bento-home>.partners-section .partners-heading{padding:4px 14px 0;margin-bottom:18px}}
+
+
+/* Seamless partner marquee: duplicated groups keep the loop continuous. */
+.bento-home>.partners-section .partners-grid{
+  display:block!important;
+  position:relative;
+  width:100%;
+  min-width:0;
+  overflow:hidden;
+  padding:5px 0 7px;
+  grid-template-columns:none!important;
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 2.5%,#000 97.5%,transparent 100%);
+  mask-image:linear-gradient(to right,transparent 0,#000 2.5%,#000 97.5%,transparent 100%);
+}
+.partners-track{
+  display:flex;
+  width:max-content;
+  will-change:transform;
+  animation:partners-marquee-right 88s linear infinite;
+}
+.partners-group{
+  display:flex;
+  flex:0 0 auto;
+  align-items:stretch;
+  gap:12px;
+  padding-right:12px;
+}
+.bento-home>.partners-section .partners-group .partner-card{
+  flex:0 0 clamp(210px,calc((100vw - 120px)/5),270px);
+  width:clamp(210px,calc((100vw - 120px)/5),270px);
+  min-width:0;
+}
+@keyframes partners-marquee-right{
+  from{transform:translateX(-50%)}
+  to{transform:translateX(0)}
+}
+.partners-grid:hover .partners-track,
+.partners-grid:focus-within .partners-track{animation-play-state:paused}
+@media(max-width:1100px){
+  .bento-home>.partners-section .partners-group .partner-card{
+    flex-basis:clamp(210px,calc((100vw - 90px)/4),250px);
+    width:clamp(210px,calc((100vw - 90px)/4),250px);
+  }
+}
+@media(max-width:760px){
+  .partners-track{animation-duration:76s}
+  .partners-group{gap:9px;padding-right:9px}
+  .bento-home>.partners-section .partners-group .partner-card{
+    flex-basis:clamp(185px,calc((100vw - 52px)/1.65),220px);
+    width:clamp(185px,calc((100vw - 52px)/1.65),220px);
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .partners-track{animation:none;transform:none}
+}
