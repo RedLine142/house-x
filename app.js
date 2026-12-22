@@ -58,6 +58,8 @@
       ? '<div class="property-gallery" data-gallery data-active="0"><div class="gallery-main"><img data-gallery-main src="' + p.images[0] + '" alt="' + p.title + ' — фото 1" role="button" tabindex="0" aria-label="Открыть фотографию на весь экран"><button class="gallery-arrow gallery-prev" type="button" data-gallery-prev aria-label="Предыдущее фото">‹</button><button class="gallery-arrow gallery-next" type="button" data-gallery-next aria-label="Следующее фото">›</button><span class="gallery-count" data-gallery-count>01 / ' + String(p.images.length).padStart(2,"0") + '</span></div><div class="gallery-thumbs">' + p.images.map((url,index) => '<button type="button" class="gallery-thumb' + (index===0?' active':'') + '" data-gallery-thumb="' + index + '" aria-label="Показать фото ' + (index+1) + '"><img src="' + url + '" alt="" loading="lazy"></button>').join("") + '</div>' + (p.images.findIndex(url => /plan\.(png|jpe?g|webp)$/i.test(url)) >= 0 ? '<div class="gallery-plan-row"><button class="gallery-plan-button" type="button" data-gallery-plan="' + p.images.findIndex(url => /plan\.(png|jpe?g|webp)$/i.test(url)) + '">ПЛАНИРОВКА</button></div>' : '') + '</div>'
       : (p.image ? '<div class="modal-hero"><img src="' + p.image + '" alt="' + p.title + '"></div>' : '<div class="modal-hero" style="min-height:180px;display:grid;place-items:center;background:linear-gradient(135deg,#18232b,#0b0e12);color:#38d9ff;letter-spacing:.18em;font-weight:800">КЛЮЧ-ХАУС</div>');
     modalContent.innerHTML = galleryMarkup + '<div class="modal-body"><div class="section-kicker"><span></span> ' + p.type.toUpperCase() + ' · ' + p.status.toUpperCase() + '</div><h2 id="modalTitle">' + p.title + '</h2><div class="property-location">' + p.location + '</div><div class="modal-facts"><span>' + area(p.area) + '</span>' + (p.rooms ? '<span>' + p.rooms + ' комнаты</span>' : '') + '<span>' + p.floor + '</span></div><div class="modal-price">' + money(p.price) + '</div>' + '<p>' + p.description + '</p><p><b>Особенности:</b> ' + p.features.join(" · ") + '</p>' + (p.details ? '<div class="property-details"><h3>Характеристики и описание</h3><ul>' + p.details.map(x => '<li>' + x + '</li>').join('') + '</ul></div>' : '') + '<div class="modal-actions"><a class="btn" href="#contacts" data-close>Запросить информацию <svg class="ui-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 12.5 12.5 3.5 M6 3.5h6.5V10" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="phone-action" href="tel:+79049627770">+7 (904) 962-77-70</a></div></div>';
+    const objectField = document.querySelector("#contactForm [name=\"object\"]");
+    if (objectField) objectField.value = p.title;
     modal.classList.add("open"); modal.setAttribute("aria-hidden","false"); document.body.classList.add("no-scroll");
     modal.setAttribute("aria-labelledby","modalTitle");
     const closeButton = modal.querySelector(".modal-close"); if (closeButton) closeButton.focus({preventScroll:true});
@@ -281,7 +283,58 @@
     navTargets.forEach(target => navObserver.observe(target));
   }
   document.querySelector(".workspace").addEventListener("click",e=>{if(!sidebar.classList.contains("open")||e.target.closest("#menuToggle"))return;sidebar.classList.remove("open");menuToggle.setAttribute("aria-expanded","false");});
-  document.getElementById("contactForm").addEventListener("submit",e=>{e.preventDefault();const data=new FormData(e.currentTarget),phone=String(data.get("phone")||"").replace(/\D/g,""),feedback=document.getElementById("formFeedback");if(phone.length<10){feedback.textContent="Проверьте номер телефона — кажется, в нём не хватает цифр.";return;}feedback.textContent="Проверка данных пройдена. Приём заявок подключим на серверном этапе — сейчас данные никуда не отправляются.";});
+  const contactForm = document.getElementById("contactForm");
+  if (contactForm) {
+    const formFeedback = document.getElementById("formFeedback");
+    const formSubmit = contactForm.querySelector('button[type="submit"]');
+    const originalSubmitMarkup = formSubmit ? formSubmit.innerHTML : "";
+    contactForm.addEventListener("submit", async event => {
+      event.preventDefault();
+      if (!contactForm.reportValidity()) return;
+      const data = new FormData(contactForm);
+      const phone = String(data.get("phone") || "").replace(/\D/g, "");
+      if (phone.length < 10 || phone.length > 15) {
+        formFeedback.textContent = "Проверьте номер телефона — кажется, в нём не хватает цифр.";
+        return;
+      }
+      const payload = {
+        name: String(data.get("name") || "").trim(),
+        phone: String(data.get("phone") || "").trim(),
+        interest: String(data.get("interest") || "").trim(),
+        comment: String(data.get("comment") || "").trim(),
+        page: location.href + (data.get("object") ? " | Объект: " + String(data.get("object")) : ""),
+        consent: data.get("personal_data_consent") === "on",
+        website: String(data.get("website") || "")
+      };
+      if (formSubmit) {
+        formSubmit.disabled = true;
+        formSubmit.setAttribute("aria-busy", "true");
+        formSubmit.textContent = "Отправляем…";
+      }
+      formFeedback.textContent = "Передаём заявку…";
+      formFeedback.setAttribute("data-state", "pending");
+      try {
+        await fetch("https://script.google.com/macros/s/AKfycbyCQvf569rKgmf_RKU4ovOV-lss-Shx48nhkdCV_pqpynhHWP0r6JY7ytKCkfnocLdj/exec", {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        formFeedback.textContent = "Запрос отправлен. Мы свяжемся с вами по указанному телефону. Если вопрос срочный, позвоните нам: +7 (904) 962-77-70.";
+        formFeedback.setAttribute("data-state", "success");
+        contactForm.reset();
+      } catch (error) {
+        formFeedback.textContent = "Не удалось отправить заявку. Проверьте подключение к интернету или позвоните нам: +7 (904) 962-77-70.";
+        formFeedback.setAttribute("data-state", "error");
+      } finally {
+        if (formSubmit) {
+          formSubmit.disabled = false;
+          formSubmit.removeAttribute("aria-busy");
+          formSubmit.innerHTML = originalSubmitMarkup;
+        }
+      }
+    });
+  }
 
   // Subtle cursor light in the hero: makes the photographic X feel like a living interface.
   const hero = document.querySelector(".brand-hero");
