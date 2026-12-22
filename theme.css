@@ -191,3 +191,15 @@ html[data-theme="light"] :is(.archive-card,.seo-article-content,.legal-card) :is
 html[data-theme="light"] .bento-home #catalog .section-top h2 em{
   color:#8fbd22!important;
 }
+
+
+/* Светлая тема — карточки партнёров */
+html[data-theme="light"] .bento-home .partners-section{color:#202a2a!important;border-color:#d5ded6!important}
+html[data-theme="light"] .bento-home .partners-heading h2,
+html[data-theme="light"] .bento-home .partners-heading p,
+html[data-theme="light"] .bento-home .partners-index{color:#202a2a!important}
+html[data-theme="light"] .bento-home .partners-heading h2 em{color:#8fbd22!important}
+html[data-theme="light"] .bento-home .partner-card{background:linear-gradient(145deg,#fff,#f4f7f2)!important;color:#202a2a!important;border-color:#d5ded6!important}
+html[data-theme="light"] .bento-home .partner-card:hover,
+html[data-theme="light"] .bento-home .partner-card:focus-visible{border-color:#9acb20!important;box-shadow:0 10px 24px rgba(37,54,30,.09)}
+html[data-theme="light"] .bento-home .partner-meta small{color:#586763!important}
