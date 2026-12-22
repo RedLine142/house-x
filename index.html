@@ -21,6 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=20261223-partners-clickfix">
 <link rel="stylesheet" href="theme.css?v=20261223-partners">
+<link rel="stylesheet" href="cookie-notice.css?v=20261223-1">
 <script src="properties.js?v=20261215-performance-pass" defer></script><script src="app.js?v=20261223-google-sheets" defer></script>
 </head>
 <body>
@@ -171,4 +172,15 @@
 
 <script>(() => { const counter=document.getElementById("journalCount"); if(!counter)return; fetch("journal/",{cache:"no-cache"}).then(response=>{if(!response.ok)throw new Error("archive fetch failed");return response.text();}).then(markup=>{const archive=new DOMParser().parseFromString(markup,"text/html");const total=archive.querySelectorAll(".archive-grid > .archive-card").length;if(total)counter.textContent=String(total).padStart(2,"0")+" МАТЕРИАЛОВ";}).catch(error=>console.warn("Journal counter:",error)); })();</script>
 <script src="theme.js?v=20261216-day-theme" defer></script>
+<script src="cookie-notice.js?v=20261223-1" defer></script>
+
+<section class="kh-cookie-notice" id="khCookieNotice" aria-labelledby="khCookieTitle" hidden>
+  <div class="kh-cookie-copy">
+    <span class="kh-cookie-kicker">КЛЮЧ-ХАУС / ИНФОРМАЦИЯ</span>
+    <h2 id="khCookieTitle">Файлы cookie и настройки браузера</h2>
+    <p>Сейчас на сайте не подключены рекламные и аналитические счётчики. Для запоминания выбранной темы оформления используется локальное хранилище браузера. <a href="cookies.html">Подробнее о cookie и данных браузера</a>.</p>
+  </div>
+  <button class="kh-cookie-dismiss" id="khCookieDismiss" type="button">Понятно</button>
+</section>
+
 </body></html>
