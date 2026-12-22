@@ -3334,3 +3334,10 @@ main.bento-home{
 @media(prefers-reduced-motion:reduce){
   .partners-track{animation:none;transform:none}
 }
+
+
+/* Contact form: comment field and invisible anti-spam trap */
+.contact-form textarea{min-height:88px;border-radius:9px;line-height:1.55}
+.contact-form .form-honeypot{position:absolute!important;left:-10000px!important;top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important;opacity:0!important;pointer-events:none!important}
+.contact-form .form-submit:disabled{opacity:.65;cursor:wait;transform:none}
+.form-feedback[data-state="error"]{color:#ff8b82}
