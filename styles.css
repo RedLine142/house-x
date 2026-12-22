@@ -3235,3 +3235,32 @@ main.bento-home{
 @supports not (overflow:clip){
   html,body,.workspace{overflow-x:hidden}
 }
+
+
+/* КЛЮЧ-ХАУС — партнёрская сеть */
+.partners-section{margin:0 0 34px;padding:34px 0 38px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.partners-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:22px}
+.partners-heading .eyebrow{display:flex;align-items:center;gap:9px}
+.partners-heading .eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--acid);box-shadow:0 0 10px #c6ff3d77}
+.partners-heading h2{margin:12px 0 8px}
+.partners-heading h2 em{font-style:normal;color:var(--blue)}
+.partners-heading p{max-width:470px;margin:0;color:#82909b;font-size:11px;line-height:1.7}
+.partners-index{flex:none;padding-bottom:5px;color:#77848e;font-size:8px;font-weight:800;letter-spacing:.14em}
+.partners-index b{margin-left:9px;color:var(--acid);font-size:12px}
+.partners-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.partner-card{min-width:0;min-height:150px;padding:15px 14px 13px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;text-decoration:none;color:inherit;background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));border:1px solid var(--line);border-radius:3px;transition:transform .24s,border-color .24s,background .24s,box-shadow .24s}
+.partner-card:hover,.partner-card:focus-visible{transform:translateY(-4px);border-color:var(--acid);background:linear-gradient(145deg,rgba(198,255,61,.09),rgba(255,255,255,.025));box-shadow:0 12px 28px rgba(0,0,0,.16);outline:none}
+.partner-logo{height:76px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.partner-logo img{display:block;max-width:100%;max-height:68px;width:auto;height:auto;object-fit:contain}
+.partner-logo-donel img{max-width:90%;max-height:70px}
+.partner-logo-scsn img{max-width:88%;max-height:54px}
+.partner-logo-ceramics img{max-width:88%;max-height:72px}
+.partner-logo-megadom img{max-width:92%;max-height:68px}
+.partner-meta{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding-top:11px}
+.partner-meta b{font-size:12px;letter-spacing:-.02em}
+.partner-meta small{display:flex;align-items:center;gap:6px;color:#7e8b94;font-size:7px;font-weight:800;letter-spacing:.1em;white-space:nowrap}
+.partner-meta small i{font-style:normal;color:var(--acid);font-size:12px;transition:transform .2s}
+.partner-card:hover .partner-meta small i{transform:translate(2px,-2px)}
+@media(max-width:1100px){.partners-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.partners-section{padding:27px 0 30px}.partners-heading{align-items:flex-start}.partners-index{display:none}.partners-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.partner-card{min-height:132px;padding:12px}.partner-logo{height:66px}.partner-meta b{font-size:11px}.partner-meta small{font-size:6px}}
+@media(max-width:380px){.partners-grid{gap:7px}.partner-card{padding:10px}.partner-meta{align-items:flex-start;flex-direction:column;gap:4px}}
