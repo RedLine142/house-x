@@ -3264,3 +3264,12 @@ main.bento-home{
 @media(max-width:1100px){.partners-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.partners-section{padding:27px 0 30px}.partners-heading{align-items:flex-start}.partners-index{display:none}.partners-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.partner-card{min-height:132px;padding:12px}.partner-logo{height:66px}.partner-meta b{font-size:11px}.partner-meta small{font-size:6px}}
 @media(max-width:380px){.partners-grid{gap:7px}.partner-card{padding:10px}.partner-meta{align-items:flex-start;flex-direction:column;gap:4px}}
+
+
+/* FIX: keep partners as a full-width Bento row at every breakpoint. */
+.bento-home>.partners-section{grid-column:1 / -1!important;width:100%;min-width:0;max-width:100%}
+.bento-home>.partners-section .partners-grid{width:100%;min-width:0;grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch}
+.bento-home>.partners-section .partner-card{width:100%;min-width:0;overflow:hidden}
+@media(max-width:1100px){.bento-home>.partners-section .partners-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.bento-home>.partners-section .partners-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:380px){.bento-home>.partners-section .partners-grid{grid-template-columns:1fr}}
