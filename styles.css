@@ -3304,6 +3304,8 @@ main.bento-home{
   gap:12px;
   padding-right:12px;
 }
+.partners-group .partner-card{pointer-events:auto;cursor:pointer;position:relative;z-index:1}
+.partners-group .partner-card:hover,.partners-group .partner-card:focus-visible{z-index:2}
 .bento-home>.partners-section .partners-group .partner-card{
   flex:0 0 clamp(210px,calc((100vw - 120px)/5),270px);
   width:clamp(210px,calc((100vw - 120px)/5),270px);
